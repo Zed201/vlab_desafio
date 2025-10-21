@@ -1,0 +1,621 @@
+---
+openapi: 3.0.1
+info:
+  title: VLab API
+  version: v1
+  description: API completa para gerenciamento de materiais educacionais
+servers:
+- url: http://localhost:3000
+  description: Servidor de Desenvolvimento
+paths:
+  "/usuarios":
+    get:
+      summary: Lista todos os usuários
+      tags:
+      - Usuarios
+      responses:
+        '200':
+          description: usuários encontrados
+    post:
+      summary: Cria um usuário
+      tags:
+      - Usuarios
+      parameters: []
+      responses:
+        '201':
+          description: usuário criado
+        '422':
+          description: dados inválidos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                senha:
+                  type: string
+              required:
+              - email
+              - senha
+  "/artigos":
+    get:
+      summary: Lista todos os artigos
+      tags:
+      - Artigos
+      description: Retorna uma lista de todos os artigos cadastrados no sistema
+      responses:
+        '200':
+          description: artigos encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Artigo"
+        '500':
+          description: erro interno do servidor
+    post:
+      summary: Cria um artigo
+      tags:
+      - Artigos
+      description: Cria um novo artigo científico
+      parameters: []
+      responses:
+        '201':
+          description: artigo criado
+        '422':
+          description: dados inválidos
+        '404':
+          description: material não encontrado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoArtigo"
+  "/artigos/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID do artigo
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Mostra um artigo
+      tags:
+      - Artigos
+      description: Retorna os detalhes de um artigo específico
+      responses:
+        '200':
+          description: artigo encontrado
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Artigo"
+        '404':
+          description: artigo não encontrado
+    put:
+      summary: Atualiza um artigo
+      tags:
+      - Artigos
+      description: Atualiza os dados de um artigo existente
+      parameters: []
+      responses:
+        '200':
+          description: artigo atualizado
+        '422':
+          description: dados inválidos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoArtigo"
+    patch:
+      summary: Atualiza parcialmente um artigo
+      tags:
+      - Artigos
+      description: Atualiza parcialmente os dados de um artigo existente
+      parameters: []
+      responses:
+        '200':
+          description: artigo atualizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                doi:
+                  type: string
+    delete:
+      summary: Deleta um artigo
+      tags:
+      - Artigos
+      description: Remove um artigo do sistema
+      responses:
+        '204':
+          description: artigo deletado
+        '404':
+          description: artigo não encontrado
+  "/autores":
+    get:
+      summary: Lista todos os autores
+      tags:
+      - Autores
+      responses:
+        '200':
+          description: autores encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Autor"
+    post:
+      summary: Cria um autor
+      tags:
+      - Autores
+      parameters: []
+      responses:
+        '201':
+          description: autor criado
+        '422':
+          description: dados inválidos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoAutor"
+  "/autores/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID do autor
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Mostra um autor
+      tags:
+      - Autores
+      responses:
+        '200':
+          description: autor encontrado
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Autor"
+        '404':
+          description: autor não encontrado
+    put:
+      summary: Atualiza um autor
+      tags:
+      - Autores
+      parameters: []
+      responses:
+        '200':
+          description: autor atualizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoAutor"
+    delete:
+      summary: Deleta um autor
+      tags:
+      - Autores
+      responses:
+        '204':
+          description: autor deletado
+  "/livros":
+    get:
+      summary: Lista todos os livros
+      tags:
+      - Livros
+      responses:
+        '200':
+          description: livros encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Livro"
+    post:
+      summary: Cria um livro
+      tags:
+      - Livros
+      parameters: []
+      responses:
+        '201':
+          description: livro criado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoLivro"
+  "/livros/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID do livro
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Mostra um livro
+      tags:
+      - Livros
+      responses:
+        '200':
+          description: livro encontrado
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Livro"
+  "/materiais":
+    get:
+      summary: Lista todos os materiais
+      tags:
+      - Materiais
+      responses:
+        '200':
+          description: materiais encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Material"
+    post:
+      summary: Cria um material
+      tags:
+      - Materiais
+      parameters: []
+      responses:
+        '201':
+          description: material criado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoMaterial"
+  "/materiais/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID do material
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Mostra um material
+      tags:
+      - Materiais
+      responses:
+        '200':
+          description: material encontrado
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Material"
+    put:
+      summary: Atualiza um material
+      tags:
+      - Materiais
+      parameters: []
+      responses:
+        '200':
+          description: material atualizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoMaterial"
+    delete:
+      summary: Deleta um material
+      tags:
+      - Materiais
+      responses:
+        '204':
+          description: material deletado
+  "/usuarios/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: Mostra um usuário
+      tags:
+      - Usuarios
+      responses:
+        '200':
+          description: usuário encontrado
+        '404':
+          description: usuário não encontrado
+    put:
+      summary: Atualiza um usuário
+      tags:
+      - Usuarios
+      parameters: []
+      responses:
+        '200':
+          description: usuário atualizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                senha:
+                  type: string
+    delete:
+      summary: Deleta um usuário
+      tags:
+      - Usuarios
+      responses:
+        '204':
+          description: usuário deletado
+  "/videos":
+    get:
+      summary: Lista todos os vídeos
+      tags:
+      - Videos
+      description: Retorna uma lista de todos os vídeos cadastrados no sistema
+      responses:
+        '200':
+          description: vídeos encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Video"
+        '500':
+          description: erro interno do servidor
+    post:
+      summary: Cria um vídeo
+      tags:
+      - Videos
+      description: Cria um novo vídeo educacional
+      parameters: []
+      responses:
+        '201':
+          description: vídeo criado
+        '422':
+          description: dados inválidos
+        '404':
+          description: material não encontrado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoVideo"
+  "/videos/{id}":
+    parameters:
+    - name: id
+      in: path
+      description: ID do vídeo
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Mostra um vídeo
+      tags:
+      - Videos
+      description: Retorna os detalhes de um vídeo específico
+      responses:
+        '200':
+          description: vídeo encontrado
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/Video"
+        '404':
+          description: vídeo não encontrado
+    put:
+      summary: Atualiza um vídeo
+      tags:
+      - Videos
+      description: Atualiza os dados de um vídeo existente
+      parameters: []
+      responses:
+        '200':
+          description: vídeo atualizado
+        '422':
+          description: dados inválidos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NovoVideo"
+    patch:
+      summary: Atualiza parcialmente um vídeo
+      tags:
+      - Videos
+      description: Atualiza parcialmente os dados de um vídeo existente
+      parameters: []
+      responses:
+        '200':
+          description: vídeo atualizado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                duracao_min:
+                  type: integer
+    delete:
+      summary: Deleta um vídeo
+      tags:
+      - Videos
+      description: Remove um vídeo do sistema
+      responses:
+        '204':
+          description: vídeo deletado
+        '404':
+          description: vídeo não encontrado
+  "/videos/duracao/{min_duracao}":
+    parameters:
+    - name: min_duracao
+      in: path
+      description: Duração mínima em minutos
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Lista vídeos por duração mínima
+      tags:
+      - Videos
+      description: Retorna vídeos com duração igual ou superior ao valor especificado
+      responses:
+        '200':
+          description: vídeos encontrados
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  "$ref": "#/components/schemas/Video"
+        '400':
+          description: parâmetro inválido
+components:
+  schemas:
+    Usuario:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        senha:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Autor:
+      type: object
+      properties:
+        id:
+          type: integer
+        tipo:
+          type: string
+          enum:
+          - pessoa
+          - instituicao
+        nome:
+          type: string
+        data_nascimento:
+          type: string
+          format: date
+        cidade:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Material:
+      type: object
+      properties:
+        id:
+          type: integer
+        titulo:
+          type: string
+        descricao:
+          type: string
+        status:
+          type: string
+          enum:
+          - rascunho
+          - publicado
+          - arquivado
+        autor_id:
+          type: integer
+        usuario_criador_id:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        autor:
+          "$ref": "#/components/schemas/Autor"
+        usuario_criador:
+          "$ref": "#/components/schemas/Usuario"
+    Livro:
+      type: object
+      properties:
+        id:
+          type: integer
+        material_id:
+          type: integer
+        isbn:
+          type: string
+        num_paginas:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        material:
+          "$ref": "#/components/schemas/Material"
+    Artigo:
+      type: object
+      properties:
+        id:
+          type: integer
+        material_id:
+          type: integer
+        doi:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        material:
+          "$ref": "#/components/schemas/Material"
+    Video:
+      type: object
+      properties:
+        id:
+          type: integer
+        material_id:
+          type: integer
+        duracao_min:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        material:
+          "$ref": "#/components/schemas/Material"
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
