@@ -48,3 +48,10 @@ end
 
 gem 'dotenv-rails', groups: [:development, :test]
 
+
+gem "rswag", "~> 2.16"
+
+group :development, :test do
+  gem 'rspec-rails', '~> 6.0'
+end
+
