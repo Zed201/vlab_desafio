@@ -50,6 +50,12 @@ gem 'dotenv-rails', groups: [:development, :test]
 
 
 gem "rswag", "~> 2.16"
+gem 'bcrypt', '~> 3.1.18'
+gem "pundit"
+gem 'jwt'
+
+# Hotwire for modern front-end development
+
 
 group :development, :test do
   gem 'rspec-rails', '~> 6.0'

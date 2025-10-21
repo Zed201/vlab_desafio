@@ -19,13 +19,13 @@ RSpec.describe 'Usuarios API', type: :request do
         type: :object,
         properties: {
           email: { type: :string },
-          senha: { type: :string }
+          password: { type: :string }
         },
-        required: ['email', 'senha']
+        required: ['email', 'password']
       }
 
       response '201', 'usuário criado' do
-        let(:usuario) { { email: 'test@example.com', senha: '123456' } }
+        let(:usuario) { { email: 'test@example.com', password: 'password' } }
         run_test!
       end
 
@@ -44,7 +44,7 @@ RSpec.describe 'Usuarios API', type: :request do
       produces 'application/json'
 
       response '200', 'usuário encontrado' do
-        let(:id) { Usuario.create(email: 'test@example.com', senha: '123456').id }
+        let(:id) { Usuario.create(email: 'test@example.com', password: 'password').id }
         run_test!
       end
 
@@ -61,12 +61,12 @@ RSpec.describe 'Usuarios API', type: :request do
         type: :object,
         properties: {
           email: { type: :string },
-          senha: { type: :string }
+          password: { type: :string }
         }
       }
 
       response '200', 'usuário atualizado' do
-        let(:id) { Usuario.create(email: 'test@example.com', senha: '123456').id }
+        let(:id) { Usuario.create(email: 'test@example.com', password: 'password').id }
         let(:usuario) { { email: 'novo@example.com' } }
         run_test!
       end
@@ -76,7 +76,7 @@ RSpec.describe 'Usuarios API', type: :request do
       tags 'Usuarios'
 
       response '204', 'usuário deletado' do
-        let(:id) { Usuario.create(email: 'test@example.com', senha: '123456').id }
+        let(:id) { Usuario.create(email: 'test@example.com', password: 'password').id }
         run_test!
       end
     end

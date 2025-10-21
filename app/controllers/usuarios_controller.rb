@@ -1,4 +1,11 @@
 class UsuariosController < ApplicationController
+  has_secure_password
+  validates :email, presence: true, uniqueness: true
+
+  def admin?
+    role == 'admin'
+  end
+
   before_action :set_usuario, only: [:show, :update, :destroy]
 
   # GET /usuarios

@@ -34,11 +34,11 @@ paths:
               properties:
                 email:
                   type: string
-                senha:
+                password:
                   type: string
               required:
               - email
-              - senha
+              - password
   "/artigos":
     get:
       summary: Lista todos os artigos

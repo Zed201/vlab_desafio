@@ -1,9 +1,10 @@
 class MateriaisController < ApplicationController
   before_action :set_material, only: [:show, :update, :destroy]
+  after_action :verify_authorized, except: :index
+  after_action :verify_policy_scoped, only: :index
 
-  # GET /materiais
   def index
-    @materiais = Material.includes(:autor, :usuario_criador).all
+    @materiais = policy_scope(Material.includes(:autor, :usuario_criador))
     render json: @materiais, include: [:autor, :usuario_criador]
   end
 
@@ -15,6 +16,8 @@ class MateriaisController < ApplicationController
   # POST /materiais
   def create
     @material = Material.new(material_params)
+    @material.usuario_criador = current_usuario
+    authorize @material
 
     if @material.save
       render json: @material, status: :created, location: @material
@@ -25,6 +28,7 @@ class MateriaisController < ApplicationController
 
   # PATCH/PUT /materiais/1
   def update
+    authorize @material
     if @material.update(material_params)
       render json: @material
     else
@@ -34,6 +38,7 @@ class MateriaisController < ApplicationController
 
   # DELETE /materiais/1
   def destroy
+    authorize @material
     @material.destroy
     head :no_content
   end

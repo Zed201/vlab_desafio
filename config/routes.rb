@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  post '/login', to: 'sessions#create'
   mount Rswag::Ui::Engine => '/api-docs'
   mount Rswag::Api::Engine => '/api-docs'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -15,4 +16,5 @@ Rails.application.routes.draw do
   resources :livros
   resources :artigos
   resources :videos
+  get 'videos/duracao/:min_duracao', to: 'videos#index'
 end

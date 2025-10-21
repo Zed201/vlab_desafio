@@ -19,6 +19,12 @@ RSpec.configure do |config|
       ],
       paths: {},
       components: {
+        securitySchemes: {
+          bearer_auth: {
+            type: :http,
+            scheme: :bearer
+          }
+        },
         schemas: {
           # Schemas de Usuario
           Usuario: {
@@ -107,7 +113,12 @@ RSpec.configure do |config|
             }
           }
         }
-      }
+      },
+      security: [
+        {
+          bearer_auth: []
+        }
+      ]
     }
   }
 

@@ -7,15 +7,22 @@ RSpec.describe 'Videos API', type: :request do
       tags 'Videos'
       produces 'application/json'
       description 'Retorna uma lista de todos os vídeos cadastrados no sistema'
+      security [Bearer: {}]
 
       response '200', 'vídeos encontrados' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         schema type: :array,
           items: { '$ref' => '#/components/schemas/Video' }
 
-        run_test!
+        run_test! do |response|
+          expect(response.status).to eq(200)
+        end
       end
 
       response '500', 'erro interno do servidor' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         run_test!
       end
     end
@@ -25,10 +32,12 @@ RSpec.describe 'Videos API', type: :request do
       consumes 'application/json'
       description 'Cria um novo vídeo educacional'
       parameter name: :video, in: :body, schema: { '$ref' => '#/components/schemas/NovoVideo' }
+      security [Bearer: {}]
 
       response '201', 'vídeo criado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -48,7 +57,8 @@ RSpec.describe 'Videos API', type: :request do
 
       response '422', 'dados inválidos' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -66,6 +76,8 @@ RSpec.describe 'Videos API', type: :request do
       end
 
       response '404', 'material não encontrado' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:video) { { 
           material_id: 99999, # Material inexistente
           duracao_min: 30
@@ -83,12 +95,14 @@ RSpec.describe 'Videos API', type: :request do
       tags 'Videos'
       produces 'application/json'
       description 'Retorna os detalhes de um vídeo específico'
+      security [Bearer: {}]
 
       response '200', 'vídeo encontrado' do
         schema '$ref' => '#/components/schemas/Video'
 
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -109,6 +123,8 @@ RSpec.describe 'Videos API', type: :request do
       end
 
       response '404', 'vídeo não encontrado' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:id) { 99999 }
         run_test!
       end
@@ -119,10 +135,12 @@ RSpec.describe 'Videos API', type: :request do
       consumes 'application/json'
       description 'Atualiza os dados de um vídeo existente'
       parameter name: :video, in: :body, schema: { '$ref' => '#/components/schemas/NovoVideo' }
+      security [Bearer: {}]
 
       response '200', 'vídeo atualizado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -146,7 +164,8 @@ RSpec.describe 'Videos API', type: :request do
 
       response '422', 'dados inválidos' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -179,10 +198,12 @@ RSpec.describe 'Videos API', type: :request do
           duracao_min: { type: :integer }
         }
       }
+      security [Bearer: {}]
 
       response '200', 'vídeo atualizado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -208,10 +229,12 @@ RSpec.describe 'Videos API', type: :request do
     delete 'Deleta um vídeo' do
       tags 'Videos'
       description 'Remove um vídeo do sistema'
+      security [Bearer: {}]
 
       response '204', 'vídeo deletado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Instrutor Teste', data_nascimento: '1985-08-20') }
-        let(:usuario) { Usuario.create(email: 'instrutor@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'instrutor@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { 
           Material.create(
             titulo: 'Tutorial de Ruby on Rails', 
@@ -231,6 +254,8 @@ RSpec.describe 'Videos API', type: :request do
       end
 
       response '404', 'vídeo não encontrado' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:id) { 99999 }
         run_test!
       end
@@ -244,8 +269,11 @@ RSpec.describe 'Videos API', type: :request do
       tags 'Videos'
       produces 'application/json'
       description 'Retorna vídeos com duração igual ou superior ao valor especificado'
+      security [Bearer: {}]
 
       response '200', 'vídeos encontrados' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         schema type: :array,
           items: { '$ref' => '#/components/schemas/Video' }
 
@@ -255,6 +283,8 @@ RSpec.describe 'Videos API', type: :request do
       end
 
       response '400', 'parâmetro inválido' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:min_duracao) { -5 }
         run_test!
       end

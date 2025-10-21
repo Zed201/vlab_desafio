@@ -6,12 +6,17 @@ RSpec.describe 'Materiais API', type: :request do
     get 'Lista todos os materiais' do
       tags 'Materiais'
       produces 'application/json'
+      security [Bearer: {}]
 
       response '200', 'materiais encontrados' do
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password', admin: true) }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         schema type: :array,
           items: { '$ref' => '#/components/schemas/Material' }
 
-        run_test!
+        run_test! do |response|
+          expect(response.status).to eq(200)
+        end
       end
     end
 
@@ -19,10 +24,12 @@ RSpec.describe 'Materiais API', type: :request do
       tags 'Materiais'
       consumes 'application/json'
       parameter name: :material, in: :body, schema: { '$ref' => '#/components/schemas/NovoMaterial' }
+      security [Bearer: {}]
 
       response '201', 'material criado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Autor Teste', data_nascimento: '1980-01-01') }
-        let(:usuario) { Usuario.create(email: 'test@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:material) { { 
           titulo: 'Material Teste', 
           descricao: 'Descrição do material',
@@ -41,12 +48,14 @@ RSpec.describe 'Materiais API', type: :request do
     get 'Mostra um material' do
       tags 'Materiais'
       produces 'application/json'
+      security [Bearer: {}]
 
       response '200', 'material encontrado' do
         schema '$ref' => '#/components/schemas/Material'
 
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Autor Teste', data_nascimento: '1980-01-01') }
-        let(:usuario) { Usuario.create(email: 'test@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:id) { 
           Material.create(
             titulo: 'Material Teste', 
@@ -63,10 +72,12 @@ RSpec.describe 'Materiais API', type: :request do
       tags 'Materiais'
       consumes 'application/json'
       parameter name: :material, in: :body, schema: { '$ref' => '#/components/schemas/NovoMaterial' }
+      security [Bearer: {}]
 
       response '200', 'material atualizado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Autor Teste', data_nascimento: '1980-01-01') }
-        let(:usuario) { Usuario.create(email: 'test@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:id) { 
           Material.create(
             titulo: 'Material Teste', 
@@ -82,10 +93,12 @@ RSpec.describe 'Materiais API', type: :request do
 
     delete 'Deleta um material' do
       tags 'Materiais'
+      security [Bearer: {}]
 
       response '204', 'material deletado' do
         let(:autor) { Autor.create(tipo: 'pessoa', nome: 'Autor Teste', data_nascimento: '1980-01-01') }
-        let(:usuario) { Usuario.create(email: 'test@example.com', senha: '123456') }
+        let(:usuario) { Usuario.create(email: 'test@example.com', password: 'password') }
+        let(:Authorization) { "Bearer #{JsonWebToken.encode(user_id: usuario.id)}" }
         let(:id) { 
           Material.create(
             titulo: 'Material Teste', 
