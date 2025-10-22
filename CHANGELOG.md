@@ -1,0 +1,15 @@
+## 0.1.0 (2025-10-22)
+
+### Feat
+
+- **Spec**: Add initial spec for api-docs
+- **session**: Init session controller logic
+- **crud-routs**: Add basic CRUD routes for database
+- **api-docs**: Init api docs
+
+### Fix
+
+- **routes**: Fix routes for controllers
+- **controllers**: Update Controllers for news data
+- **data_class**: Resolve data types name error
+- **auth**: Auth fix, add admin and user role for all users
