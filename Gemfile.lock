@@ -353,6 +353,9 @@ DEPENDENCIES
   rails (~> 8.0.3)
   rspec-rails (~> 6.0)
   rswag (~> 2.16)
+  rswag-api
+  rswag-specs
+  rswag-ui
   rubocop-rails-omakase
   solid_cable
   solid_cache

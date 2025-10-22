@@ -11,11 +11,10 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
-  resources :usuarios
-  resources :autores
-  resources :materiais
-  resources :livros
-  resources :artigos
-  resources :videos
-  get 'videos/duracao/:min_duracao', to: 'videos#index'
+   resources :users
+   resources :authors
+   resources :materials
+   resources :books
+   resources :articles
+   resources :videos
 end
