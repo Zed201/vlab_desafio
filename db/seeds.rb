@@ -8,16 +8,16 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Usuario.create!(
-  email: "usuario1@example.com",
-  password: "senha123",
-  password_confirmation: "senha123"
-)
+Usuario.find_or_create_by!(email: "usuario1@example.com") do |u|
+  u.password = "senha123"
+  u.password_confirmation = "senha123"
+  u.role = 0
+end
 
-Usuario.create!(
-  email: "admin@example.com",
-  password: "admin123",
-  password_confirmation: "admin123",
-  role: "admin"
-)
+Usuario.find_or_create_by!(email: "admin@example.com") do |u|
+  u.password = "admin123"
+  u.password_confirmation = "admin123"
+  u.role = 1
+end
+
 

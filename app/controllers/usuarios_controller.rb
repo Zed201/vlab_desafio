@@ -1,7 +1,4 @@
 class UsuariosController < ApplicationController
-  has_secure_password
-  validates :email, presence: true, uniqueness: true
-
   def admin?
     role == 'admin'
   end
