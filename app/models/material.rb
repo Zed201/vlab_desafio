@@ -1,13 +1,13 @@
 # app/models/material.rb
 class Material < ApplicationRecord
-  belongs_to :autor
-  belongs_to :usuario_criador, class_name: 'Usuario'
+  belongs_to :author
+  belongs_to :user_creator, class_name: 'User'
   
-  has_one :livro, dependent: :destroy
-  has_one :artigo, dependent: :destroy
+  has_one :book, dependent: :destroy
+  has_one :article, dependent: :destroy
   has_one :video, dependent: :destroy
   
-  validates :titulo, presence: true, length: { in: 3..100 }
-  validates :status, presence: true, inclusion: { in: ['rascunho', 'publicado', 'arquivado'] }
-  validates :descricao, length: { maximum: 1000 }, allow_blank: true
+  validates :title, presence: true, length: { in: 3..100 }
+  validates :description, length: { maximum: 1000 }, allow_blank: true
+  validates :status, presence: true, inclusion: { in: %w[rascunho publicado arquivado] }
 end
