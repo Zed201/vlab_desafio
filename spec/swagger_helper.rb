@@ -1,126 +1,43 @@
+# frozen_string_literal: true
+
 require 'rails_helper'
 
 RSpec.configure do |config|
-  config.swagger_root = Rails.root.join('swagger').to_s
-  
-  config.swagger_docs = {
+  # Specify a root folder where Swagger JSON files are generated
+  # NOTE: If you're using the rswag-api to serve API descriptions, you'll need
+  # to ensure that it's configured to serve Swagger from the same folder
+  config.openapi_root = Rails.root.join('swagger').to_s
+
+  # Define one or more Swagger documents and provide global metadata for each one
+  # When you run the 'rswag:specs:swaggerize' rake task, the complete Swagger will
+  # be generated at the provided relative path under openapi_root
+  # By default, the operations defined in spec files are added to the first
+  # document below. You can override this behavior by adding a openapi_spec tag to the
+  # the root example_group in your specs, e.g. describe '...', openapi_spec: 'v2/swagger.json'
+  config.openapi_specs = {
     'v1/swagger.yaml' => {
       openapi: '3.0.1',
       info: {
-        title: 'VLab API',
-        version: 'v1',
-        description: 'API completa para gerenciamento de materiais educacionais'
+        title: 'API V1',
+        version: 'v1'
       },
+      paths: {},
       servers: [
         {
-          url: 'http://localhost:3000',
-          description: 'Servidor de Desenvolvimento'
-        }
-      ],
-      paths: {},
-      components: {
-        securitySchemes: {
-          bearer_auth: {
-            type: :http,
-            scheme: :bearer
-          }
-        },
-        schemas: {
-          # Schemas de Usuario
-          Usuario: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              email: { type: :string },
-              senha: { type: :string },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' }
-            }
-          },
-          # Schemas de Autor
-          Autor: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              tipo: { type: :string, enum: ['pessoa', 'instituicao'] },
-              nome: { type: :string },
-              data_nascimento: { type: :string, format: 'date' },
-              cidade: { type: :string },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' }
-            }
-          },
-          # Schemas de Material
-          Material: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              titulo: { type: :string },
-              descricao: { type: :string },
-              status: { type: :string, enum: ['rascunho', 'publicado', 'arquivado'] },
-              autor_id: { type: :integer },
-              usuario_criador_id: { type: :integer },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' },
-              autor: { '$ref' => '#/components/schemas/Autor' },
-              usuario_criador: { '$ref' => '#/components/schemas/Usuario' }
-            }
-          },
-          # Schemas de Livro
-          Livro: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              material_id: { type: :integer },
-              isbn: { type: :string },
-              num_paginas: { type: :integer },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' },
-              material: { '$ref' => '#/components/schemas/Material' }
-            }
-          },
-          # Schemas de Artigo
-          Artigo: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              material_id: { type: :integer },
-              doi: { type: :string },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' },
-              material: { '$ref' => '#/components/schemas/Material' }
-            }
-          },
-          # Schemas de Video
-          Video: {
-            type: :object,
-            properties: {
-              id: { type: :integer },
-              material_id: { type: :integer },
-              duracao_min: { type: :integer },
-              created_at: { type: :string, format: 'date-time' },
-              updated_at: { type: :string, format: 'date-time' },
-              material: { '$ref' => '#/components/schemas/Material' }
-            }
-          },
-          # Schema de Erro
-          Error: {
-            type: :object,
-            properties: {
-              error: { type: :string },
-              message: { type: :string },
-              details: { type: :array, items: { type: :string } }
+          url: 'https://{defaultHost}',
+          variables: {
+            defaultHost: {
+              default: 'www.example.com'
             }
           }
-        }
-      },
-      security: [
-        {
-          bearer_auth: []
         }
       ]
     }
   }
 
-  config.swagger_format = :yaml
+  # Specify the format of the output Swagger file when running 'rswag:specs:swaggerize'.
+  # The openapi_specs configuration option has the filename including format in
+  # the key, this may want to be changed to avoid putting yaml in json files.
+  # Defaults to json. Accepts ':json' and ':yaml'.
+  config.openapi_format = :yaml
 end
