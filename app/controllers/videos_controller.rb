@@ -1,15 +1,16 @@
+# app/controllers/videos_controller.rb
 class VideosController < ApplicationController
   before_action :set_video, only: [:show, :update, :destroy]
 
   # GET /videos
   def index
-    @videos = Video.includes(:material).all
-    render json: @videos, include: [:material]
+    @videos = Video.includes(:material)
+    render json: @videos, include: :material
   end
 
   # GET /videos/1
   def show
-    render json: @video, include: [:material]
+    render json: @video, include: { material: { include: :author } }
   end
 
   # POST /videos
@@ -39,11 +40,12 @@ class VideosController < ApplicationController
   end
 
   private
-    def set_video
-      @video = Video.find(params[:id])
-    end
 
-    def video_params
-      params.require(:video).permit(:material_id, :duracao_min)
-    end
+  def set_video
+    @video = Video.find(params[:id])
+  end
+
+  def video_params
+    params.require(:video).permit(:material_id, :duration_min)
+  end
 end
