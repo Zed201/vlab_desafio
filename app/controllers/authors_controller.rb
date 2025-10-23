@@ -4,14 +4,29 @@ class AuthorsController < ApplicationController
 
   # GET /authors
   def index
-    @authors = Author.all
-    render json: @authors
+    page_number = (params[:page] || ENV.fetch("DEFAULT_PAGE_NUMBER", 1)).to_i
+      per_page = (params[:per_page] || ENV.fetch("DEFAULT_PER_PAGE", 10)).to_i
+    # para adicionar paginacao
+    @authors = Author.all.order(created_at: :desc)
+                        .page(page_number)
+                        .per(per_page)
+    render json:{
+      pagination: {
+        current_page: @authors.current_page,
+                total_pages: @authors.total_pages,
+                total_count: @authors.total_count,
+                per_page: @authors.limit_value,
+      },
+      authors: @authors
+    }
   end
 
-  # GET /authors/1
+  # GET /authors/uuid
   def show
     render json: @author, include: :materials
   end
+  
+  # poderia fazer um get por outros indicacoes
 
   # POST /authors
   def create
@@ -33,7 +48,7 @@ class AuthorsController < ApplicationController
     end
   end
 
-  # DELETE /authors/1
+  # DELETE /authors/uuid
   def destroy
     @author.destroy
     head :no_content

@@ -5,8 +5,24 @@ class UsersController < ApplicationController
 
   # GET /users
   def index
-    @users = User.all
-    render json: @users
+    # @users = User.all
+    # render json: @users
+    
+    page_number = (params[:page] || ENV.fetch("DEFAULT_PAGE_NUMBER", 1)).to_i
+      per_page = (params[:per_page] || ENV.fetch("DEFAULT_PER_PAGE", 10)).to_i
+    # para adicionar paginacao
+    @users = User.all.order(created_at: :desc)
+                        .page(page_number)
+                        .per(per_page)
+    render json:{
+      pagination: {
+        current_page: @users.current_page,
+                total_pages: @users.total_pages,
+                total_count: @users.total_count,
+                per_page: @users.limit_value,
+      },
+      authors: @users
+    }
   end
 
   # GET /users/1

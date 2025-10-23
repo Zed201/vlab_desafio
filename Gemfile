@@ -59,7 +59,7 @@ gem "pundit"
 gem 'jwt'
 
 # Hotwire for modern front-end development
-
+gem 'kaminari'
 
 group :development, :test do
   gem 'rspec-rails', '~> 6.0'

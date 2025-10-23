@@ -4,8 +4,27 @@ class VideosController < ApplicationController
 
   # GET /videos
   def index
+    # @videos = Video.includes(:material)
+    # render json: @videos, include: :material
+    
+    page_number = (params[:page] || 1).to_i
+    per_page = (params[:per_page] || 2).to_i
+  
+    # Carrega artigos com materiais e ordena
     @videos = Video.includes(:material)
-    render json: @videos, include: :material
+                       .order(created_at: :desc)
+                       .page(page_number)
+                       .per(per_page)
+  
+    render json: {
+      pagination: {
+        current_page: @videos.current_page,
+        total_pages: @videos.total_pages,
+        total_count: @videos.total_count,
+        per_page: @videos.limit_value
+      },
+      articles: @videos
+    }
   end
 
   # GET /videos/1

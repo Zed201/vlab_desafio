@@ -4,8 +4,27 @@ class BooksController < ApplicationController
 
   # GET /books
   def index
+    # @books = Book.includes(:material)
+    # render json: @books, include: :material
+    
+    page_number = (params[:page] || ENV.fetch("DEFAULT_PAGE_NUMBER", 1)).to_i
+      per_page = (params[:per_page] || ENV.fetch("DEFAULT_PER_PAGE", 10)).to_i
+  
+    # Carrega artigos com materiais e ordena
     @books = Book.includes(:material)
-    render json: @books, include: :material
+                       .order(created_at: :desc)
+                       .page(page_number)
+                       .per(per_page)
+  
+    render json: {
+      pagination: {
+        current_page: @books.current_page,
+        total_pages: @books.total_pages,
+        total_count: @books.total_count,
+        per_page: @books.limit_value
+      },
+      articles: @books
+    }
   end
 
   # GET /books/1

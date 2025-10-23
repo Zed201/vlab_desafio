@@ -4,9 +4,27 @@ class ArticlesController < ApplicationController
 
   # GET /articles
   def index
+    # Página e quantidade por página
+    page_number = (params[:page] || ENV.fetch("DEFAULT_PAGE_NUMBER", 1)).to_i
+      per_page = (params[:per_page] || ENV.fetch("DEFAULT_PER_PAGE", 10)).to_i
+  
+    # Carrega artigos com materiais e ordena
     @articles = Article.includes(:material)
-    render json: @articles, include: :material
+                       .order(created_at: :desc)
+                       .page(page_number)
+                       .per(per_page)
+  
+    render json: {
+      pagination: {
+        current_page: @articles.current_page,
+        total_pages: @articles.total_pages,
+        total_count: @articles.total_count,
+        per_page: @articles.limit_value
+      },
+      articles: @articles
+    }
   end
+
 
   # GET /articles/1
   def show

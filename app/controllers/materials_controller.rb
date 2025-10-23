@@ -4,8 +4,27 @@ class MaterialsController < ApplicationController
 
   # GET /materials
   def index
-    @materials = Material.includes(:author, :user_creator, :book, :article, :video)
-    render json: @materials, include: [:author, :book, :article, :video]
+    # @materials = Material.includes(:author, :user_creator, :book, :article, :video)
+    # render json: @materials, include: [:author, :book, :article, :video]
+    
+    page_number = (params[:page] || ENV.fetch("DEFAULT_PAGE_NUMBER", 1)).to_i
+      per_page = (params[:per_page] || ENV.fetch("DEFAULT_PER_PAGE", 10)).to_i
+      
+        # Carrega artigos com materiais e ordena
+        @materials = Material.includes(:author, :user_creator, :book, :article, :video)
+                           .order(created_at: :desc)
+                           .page(page_number)
+                           .per(per_page)
+      
+        render json: {
+          pagination: {
+            current_page: @materials.current_page,
+            total_pages: @materials.total_pages,
+            total_count: @materials.total_count,
+            per_page: @materials.limit_value
+          },
+          articles: @materials
+        }
   end
 
   # GET /materials/1
