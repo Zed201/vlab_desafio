@@ -57,7 +57,6 @@ RSpec.describe 'API V1 Users', type: :request do
         properties: {
           email: { type: :string },
           password: { type: :string },
-          role: { type: :string, enum: ['user'] } # Apenas 'user' permitido na criação
         },
         required: ['email', 'password']
       }

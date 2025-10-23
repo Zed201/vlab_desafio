@@ -892,46 +892,6 @@ paths:
                         updated_at:
                           type: string
                           format: date-time
-                        author:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              format: uuid
-                            name:
-                              type: string
-                            author_type:
-                              type: string
-                          nullable: true
-                        book:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              format: uuid
-                            isbn:
-                              type: string
-                            page_count:
-                              type: integer
-                          nullable: true
-                        article:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              format: uuid
-                            doi:
-                              type: string
-                          nullable: true
-                        video:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              format: uuid
-                            duration_min:
-                              type: integer
-                          nullable: true
                       required:
                       - id
                       - title
@@ -984,18 +944,6 @@ paths:
                   updated_at:
                     type: string
                     format: date-time
-                  author:
-                    type: object
-                    nullable: true
-                  book:
-                    type: object
-                    nullable: true
-                  article:
-                    type: object
-                    nullable: true
-                  video:
-                    type: object
-                    nullable: true
         '422':
           description: dados inválidos
         '401':
@@ -1015,25 +963,7 @@ paths:
                 author_id:
                   type: string
                   format: uuid
-                book_attributes:
-                  type: object
-                  properties:
-                    isbn:
-                      type: string
-                    page_count:
-                      type: integer
-                article_attributes:
-                  type: object
-                  properties:
-                    doi:
-                      type: string
-                video_attributes:
-                  type: object
-                  properties:
-                    duration_min:
-                      type: integer
-              required:
-              - title
+        required: true
   "/materials/{uuid}":
     parameters:
     - name: uuid
@@ -1079,18 +1009,6 @@ paths:
                   updated_at:
                     type: string
                     format: date-time
-                  author:
-                    type: object
-                    nullable: true
-                  book:
-                    type: object
-                    nullable: true
-                  article:
-                    type: object
-                    nullable: true
-                  video:
-                    type: object
-                    nullable: true
         '404':
           description: material não encontrado
     put:
@@ -1126,32 +1044,6 @@ paths:
                 author_id:
                   type: string
                   format: uuid
-                book_attributes:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      format: uuid
-                    isbn:
-                      type: string
-                    page_count:
-                      type: integer
-                article_attributes:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      format: uuid
-                    doi:
-                      type: string
-                video_attributes:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      format: uuid
-                    duration_min:
-                      type: integer
     delete:
       summary: Deleta material
       tags:
@@ -1285,10 +1177,6 @@ paths:
                   type: string
                 password:
                   type: string
-                role:
-                  type: string
-                  enum:
-                  - user
               required:
               - email
               - password

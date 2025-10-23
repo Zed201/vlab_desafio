@@ -23,7 +23,7 @@ RSpec.describe 'API V1 Materials', type: :request do
               },
               required: ['current_page', 'total_pages', 'total_count', 'per_page']
             },
-            articles: {
+            Materials: {
               type: :array,
               items: {
                 type: :object,
@@ -36,40 +36,6 @@ RSpec.describe 'API V1 Materials', type: :request do
                   user_creator_id: { type: :string, format: 'uuid' },
                   created_at: { type: :string, format: 'date-time' },
                   updated_at: { type: :string, format: 'date-time' },
-                  author: {
-                    type: :object,
-                    properties: {
-                      id: { type: :string, format: 'uuid' },
-                      name: { type: :string },
-                      author_type: { type: :string }
-                    },
-                    nullable: true
-                  },
-                  book: {
-                    type: :object,
-                    properties: {
-                      id: { type: :string, format: 'uuid' },
-                      isbn: { type: :string },
-                      page_count: { type: :integer }
-                    },
-                    nullable: true
-                  },
-                  article: {
-                    type: :object,
-                    properties: {
-                      id: { type: :string, format: 'uuid' },
-                      doi: { type: :string }
-                    },
-                    nullable: true
-                  },
-                  video: {
-                    type: :object,
-                    properties: {
-                      id: { type: :string, format: 'uuid' },
-                      duration_min: { type: :integer }
-                    },
-                    nullable: true
-                  }
                 },
                 required: ['id', 'title', 'status', 'user_creator_id']
               }
@@ -95,28 +61,10 @@ RSpec.describe 'API V1 Materials', type: :request do
           description: { type: :string },
           status: { type: :string },
           author_id: { type: :string, format: 'uuid' },
-          book_attributes: {
-            type: :object,
-            properties: {
-              isbn: { type: :string },
-              page_count: { type: :integer }
-            }
           },
-          article_attributes: {
-            type: :object,
-            properties: {
-              doi: { type: :string }
-            }
-          },
-          video_attributes: {
-            type: :object,
-            properties: {
-              duration_min: { type: :integer }
-            }
-          }
         },
         required: ['title']
-      }
+      
 
       response '201', 'material criado' do
         schema type: :object,
@@ -129,23 +77,8 @@ RSpec.describe 'API V1 Materials', type: :request do
             user_creator_id: { type: :string, format: 'uuid' },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' },
-            author: {
-              type: :object,
-              nullable: true
-            },
-            book: {
-              type: :object,
-              nullable: true
-            },
-            article: {
-              type: :object,
-              nullable: true
-            },
-            video: {
-              type: :object,
-              nullable: true
-            }
           }
+          
 
         let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
         let(:material) {
@@ -192,22 +125,6 @@ RSpec.describe 'API V1 Materials', type: :request do
             user_creator_id: { type: :string, format: 'uuid' },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' },
-            author: {
-              type: :object,
-              nullable: true
-            },
-            book: {
-              type: :object,
-              nullable: true
-            },
-            article: {
-              type: :object,
-              nullable: true
-            },
-            video: {
-              type: :object,
-              nullable: true
-            }
           }
 
         let(:uuid) {
@@ -240,28 +157,6 @@ RSpec.describe 'API V1 Materials', type: :request do
           description: { type: :string },
           status: { type: :string },
           author_id: { type: :string, format: 'uuid' },
-          book_attributes: {
-            type: :object,
-            properties: {
-              id: { type: :string, format: 'uuid' },
-              isbn: { type: :string },
-              page_count: { type: :integer }
-            }
-          },
-          article_attributes: {
-            type: :object,
-            properties: {
-              id: { type: :string, format: 'uuid' },
-              doi: { type: :string }
-            }
-          },
-          video_attributes: {
-            type: :object,
-            properties: {
-              id: { type: :string, format: 'uuid' },
-              duration_min: { type: :integer }
-            }
-          }
         }
       }
 

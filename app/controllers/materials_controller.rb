@@ -1,6 +1,8 @@
 # app/controllers/materials_controller.rb
 class MaterialsController < ApplicationController
-  before_action :set_material, only: [:show, :update, :destroy]
+  before_action :set_material, only: [:show]
+  before_action :authenticate_user!, only: [:create, :update, :destroy]
+
 
   # GET /materials
   def index
@@ -35,7 +37,7 @@ class MaterialsController < ApplicationController
   # POST /materials
   def create
     @material = Material.new(material_params)
-    @material.user_creator = current_user
+    # @material.user_creator = current_user
 
     if @material.save
       render json: @material, status: :created, location: @material
@@ -66,7 +68,7 @@ class MaterialsController < ApplicationController
   end
 
   def material_params
-    params.require(:material).permit(
+    params.permit(
       :title, 
       :description, 
       :status, 
@@ -74,6 +76,6 @@ class MaterialsController < ApplicationController
       book_attributes: [:id, :isbn, :page_count],
       article_attributes: [:id, :doi],
       video_attributes: [:id, :duration_min]
-    )
+    ).merge(user_creator_id: current_user.id)
   end
 end

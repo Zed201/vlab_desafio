@@ -61,6 +61,6 @@ class AuthorsController < ApplicationController
   end
 
   def author_params
-    params.require(:author).permit(:name, :birth_date, :city, :author_type)
+    params.permit(:name, :birth_date, :city, :author_type)
   end
 end
