@@ -4,7 +4,7 @@ require 'swagger_helper'
 RSpec.describe 'API V1 Authors', type: :request do
   path '/authors' do
     get 'Lista autores' do
-      tags 'Authors'
+      tags ['Authors', 'Public']
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
       parameter name: :page, in: :query, type: :integer, required: false
@@ -49,7 +49,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     post 'Cria autor' do
-      tags 'Authors'
+      tags ['Authors', 'Loged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem criar autores'
       security [Bearer: []]
@@ -116,7 +116,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     parameter name: :uuid, in: :path, type: :string, format: :uuid
 
     get 'Mostra autor' do
-      tags 'Authors'
+      tags ['Authors', 'Public']
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
 
@@ -152,7 +152,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     put 'Atualiza autor' do
-      tags 'Authors'
+      tags ['Authors', 'Loged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar autores'
       security [Bearer: []]
@@ -210,7 +210,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     delete 'Deleta autor' do
-      tags 'Authors'
+      tags ['Authors', 'Loged']
       description 'Require: role admin - Apenas administradores podem deletar autores'
       security [Bearer: []]
       

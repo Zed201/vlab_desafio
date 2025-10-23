@@ -4,7 +4,7 @@ require 'swagger_helper'
 RSpec.describe 'API V1 Books', type: :request do
   path '/books' do
     get 'Lista livros' do
-      tags 'Books'
+      tags ['Books', 'Public']
       produces 'application/json'
       parameter name: :page, in: :query, type: :integer, required: false
       parameter name: :per_page, in: :query, type: :integer, required: false
@@ -46,7 +46,8 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     post 'Cria livro' do
-      tags 'Books'
+      tags ['Books', 'Loged']
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :book, in: :body, schema: {
         type: :object,
@@ -94,7 +95,7 @@ RSpec.describe 'API V1 Books', type: :request do
     parameter name: :uuid, in: :path, type: :string, format: :uuid
 
     get 'Mostra livro' do
-      tags 'Books'
+      tags ['Books', 'Public']
       produces 'application/json'
 
       response '200', 'livro encontrado' do
@@ -128,7 +129,8 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     put 'Atualiza livro' do
-      tags 'Books'
+      tags ['Books', 'Loged']
+      security [Bearer: []]
       consumes 'application/json'
       parameter name: :book, in: :body, schema: {
         type: :object,
@@ -179,8 +181,8 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     delete 'Deleta livro' do
-      tags 'Books'
-
+      tags ['Books', 'Loged']
+      security [Bearer: []]
       response '204', 'livro deletado' do
         let(:uuid) { 
           Book.create(

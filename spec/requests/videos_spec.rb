@@ -4,7 +4,7 @@ require 'swagger_helper'
 RSpec.describe 'API V1 Videos', type: :request do
   path '/videos' do
     get 'Lista vídeos' do
-      tags 'Videos'
+      tags ['Videos', 'Public']
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
       parameter name: :page, in: :query, type: :integer, required: false
@@ -63,7 +63,7 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     post 'Cria vídeo' do
-      tags 'Videos'
+      tags ['Videos', 'Loged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem criar vídeos'
       security [Bearer: []]
@@ -122,7 +122,7 @@ RSpec.describe 'API V1 Videos', type: :request do
     parameter name: :uuid, in: :path, type: :string, format: :uuid
 
     get 'Mostra vídeo' do
-      tags 'Videos'
+      tags ['Videos', 'Public']
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
 
@@ -171,7 +171,7 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     put 'Atualiza vídeo' do
-      tags 'Videos'
+      tags ['Videos', 'Loged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar vídeos'
       security [Bearer: []]
@@ -221,7 +221,7 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     delete 'Deleta vídeo' do
-      tags 'Videos'
+      tags ['Videos', 'Loged']
       description 'Require: role admin - Apenas administradores podem deletar vídeos'
       security [Bearer: []]
       

@@ -4,7 +4,7 @@ require 'swagger_helper'
 RSpec.describe 'API V1 Sessions', type: :request do
   path '/login' do
     post 'Realiza login' do
-      tags 'Authentication'
+      tags ['Authentication', 'Public']
       consumes 'application/json'
       produces 'application/json'
       description 'Autentica um usuário e retorna um token JWT'

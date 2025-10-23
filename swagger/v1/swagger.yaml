@@ -3,15 +3,6 @@ openapi: 3.0.1
 info:
   title: API V1
   version: v1
-tags:
-- name: Public
-  description: Endpoints públicos - Não requerem autenticação
-- name: Users
-  description: Gerenciamento por usuários - Permissões variadas
-- name: Admin
-  description: Endpoints administrativos - Requer role admin
-- name: Authentication
-  description: Endpoints de autenticação e gerenciamento de sessão
 basePath: "/api/v1"
 produces:
 - application/json
@@ -91,8 +82,7 @@ paths:
       summary: Cria artigo
       tags:
       - - Articles
-        - Users
-      description: 'Require: role admin - Apenas administradores podem criar artigos'
+        - Loged
       security:
       - Bearer: []
       parameters:
@@ -160,8 +150,8 @@ paths:
     get:
       summary: Mostra artigo
       tags:
-      - - Public
-        - Articles
+      - - Articles
+        - Public
       description: Endpoint público - Não requer autenticação
       responses:
         '200':
@@ -198,7 +188,7 @@ paths:
       summary: Atualiza artigo
       tags:
       - - Articles
-        - Users
+        - Loged
       description: 'Require: role admin - Apenas administradores podem atualizar artigos'
       security:
       - Bearer: []
@@ -255,7 +245,7 @@ paths:
       summary: Deleta artigo
       tags:
       - - Articles
-        - Users
+        - Loged
       description: 'Require: role admin - Apenas administradores podem deletar artigos'
       security:
       - Bearer: []
@@ -275,7 +265,8 @@ paths:
     get:
       summary: Lista autores
       tags:
-      - Authors
+      - - Authors
+        - Public
       description: Endpoint público - Não requer autenticação
       parameters:
       - name: page
@@ -362,7 +353,8 @@ paths:
     post:
       summary: Cria autor
       tags:
-      - Authors
+      - - Authors
+        - Loged
       description: 'Require: role admin - Apenas administradores podem criar autores'
       security:
       - Bearer: []
@@ -447,7 +439,8 @@ paths:
     get:
       summary: Mostra autor
       tags:
-      - Authors
+      - - Authors
+        - Public
       description: Endpoint público - Não requer autenticação
       responses:
         '200':
@@ -492,7 +485,8 @@ paths:
     put:
       summary: Atualiza autor
       tags:
-      - Authors
+      - - Authors
+        - Loged
       description: 'Require: role admin - Apenas administradores podem atualizar autores'
       security:
       - Bearer: []
@@ -564,7 +558,8 @@ paths:
     delete:
       summary: Deleta autor
       tags:
-      - Authors
+      - - Authors
+        - Loged
       description: 'Require: role admin - Apenas administradores podem deletar autores'
       security:
       - Bearer: []
@@ -584,7 +579,8 @@ paths:
     get:
       summary: Lista livros
       tags:
-      - Books
+      - - Books
+        - Public
       parameters:
       - name: page
         in: query
@@ -655,7 +651,10 @@ paths:
     post:
       summary: Cria livro
       tags:
-      - Books
+      - - Books
+        - Loged
+      security:
+      - Bearer: []
       parameters: []
       responses:
         '201':
@@ -721,7 +720,8 @@ paths:
     get:
       summary: Mostra livro
       tags:
-      - Books
+      - - Books
+        - Public
       responses:
         '200':
           description: livro encontrado
@@ -759,7 +759,10 @@ paths:
     put:
       summary: Atualiza livro
       tags:
-      - Books
+      - - Books
+        - Loged
+      security:
+      - Bearer: []
       parameters: []
       responses:
         '200':
@@ -810,7 +813,10 @@ paths:
     delete:
       summary: Deleta livro
       tags:
-      - Books
+      - - Books
+        - Loged
+      security:
+      - Bearer: []
       responses:
         '204':
           description: livro deletado
@@ -820,7 +826,8 @@ paths:
     get:
       summary: Lista materiais
       tags:
-      - Materials
+      - - Materials
+        - Public
       description: Endpoint público - Não requer autenticação
       parameters:
       - name: page
@@ -936,7 +943,8 @@ paths:
     post:
       summary: Cria material
       tags:
-      - Materials
+      - - Materials
+        - Loged
       description: 'Require: autenticação - Usuário logado pode criar materiais'
       security:
       - Bearer: []
@@ -1037,7 +1045,8 @@ paths:
     get:
       summary: Mostra material
       tags:
-      - Materials
+      - - Materials
+        - Public
       description: Endpoint público - Não requer autenticação
       responses:
         '200':
@@ -1087,7 +1096,8 @@ paths:
     put:
       summary: Atualiza material
       tags:
-      - Materials
+      - - Materials
+        - Loged
       description: 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security:
       - Bearer: []
@@ -1145,7 +1155,8 @@ paths:
     delete:
       summary: Deleta material
       tags:
-      - Materials
+      - - Materials
+        - Loged
       description: 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security:
       - Bearer: []
@@ -1163,7 +1174,8 @@ paths:
     post:
       summary: Realiza login
       tags:
-      - Authentication
+      - - Authentication
+        - Public
       description: Autentica um usuário e retorna um token JWT
       parameters: []
       responses:
@@ -1204,7 +1216,8 @@ paths:
     get:
       summary: Lista usuários
       tags:
-      - Admin
+      - - Admin
+        - Users
       description: 'Require: role admin - Apenas administradores podem listar todos
         usuários'
       security:
@@ -1255,7 +1268,8 @@ paths:
     post:
       summary: Cria usuário
       tags:
-      - Users
+      - - Users
+        - Public
       description: 'Permissão: Pública - Qualquer um pode criar usuário'
       parameters: []
       responses:
@@ -1289,7 +1303,8 @@ paths:
     get:
       summary: Mostra usuário
       tags:
-      - Users
+      - - Users
+        - Loged
       description: 'Require: usuário ser dono do recurso OU ter role admin'
       security:
       - Bearer: []
@@ -1319,7 +1334,8 @@ paths:
     get:
       summary: Lista vídeos
       tags:
-      - Videos
+      - - Videos
+        - Public
       description: Endpoint público - Não requer autenticação
       parameters:
       - name: page
@@ -1409,7 +1425,8 @@ paths:
     post:
       summary: Cria vídeo
       tags:
-      - Videos
+      - - Videos
+        - Loged
       description: 'Require: role admin - Apenas administradores podem criar vídeos'
       security:
       - Bearer: []
@@ -1473,7 +1490,8 @@ paths:
     get:
       summary: Mostra vídeo
       tags:
-      - Videos
+      - - Videos
+        - Public
       description: Endpoint público - Não requer autenticação
       responses:
         '200':
@@ -1530,7 +1548,8 @@ paths:
     put:
       summary: Atualiza vídeo
       tags:
-      - Videos
+      - - Videos
+        - Loged
       description: 'Require: role admin - Apenas administradores podem atualizar vídeos'
       security:
       - Bearer: []
@@ -1581,7 +1600,8 @@ paths:
     delete:
       summary: Deleta vídeo
       tags:
-      - Videos
+      - - Videos
+        - Loged
       description: 'Require: role admin - Apenas administradores podem deletar vídeos'
       security:
       - Bearer: []

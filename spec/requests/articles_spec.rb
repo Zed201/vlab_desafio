@@ -5,7 +5,6 @@ RSpec.describe 'API V1 Articles', type: :request do
   path '/articles' do
     get 'Lista artigos' do
       tags ['Articles', 'Public']
-      
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
       parameter name: :page, in: :query, type: :integer, required: false
@@ -47,11 +46,9 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     post 'Cria artigo' do
-      tags ['Articles', 'Users']
+      tags ['Articles', 'Loged']
       consumes 'application/json'
-      description 'Require: role admin - Apenas administradores podem criar artigos'
       security [Bearer: []]
-      
       parameter name: :Authorization, in: :header, type: :string
       parameter name: :article, in: :body, schema: {
         type: :object,
@@ -76,12 +73,12 @@ RSpec.describe 'API V1 Articles', type: :request do
           required: ['id', 'material_id', 'doi', 'visibility']
 
         let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
-        let(:article) { 
-          { 
+        let(:article) {
+          {
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
             visibility: 0
-          } 
+          }
         }
         run_test!
       end
@@ -94,11 +91,11 @@ RSpec.describe 'API V1 Articles', type: :request do
 
       response '403', 'acesso negado para não-admin' do
         let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
-        let(:article) { 
-          { 
+        let(:article) {
+          {
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w'
-          } 
+          }
         }
         run_test!
       end
@@ -106,11 +103,10 @@ RSpec.describe 'API V1 Articles', type: :request do
   end
 
   path '/articles/{uuid}' do
-    
     parameter name: :uuid, in: :path, type: :string, format: :uuid
 
     get 'Mostra artigo' do
-      tags ['Public', 'Articles']
+      tags ['Articles', 'Public']
       produces 'application/json'
       description 'Endpoint público - Não requer autenticação'
 
@@ -126,12 +122,12 @@ RSpec.describe 'API V1 Articles', type: :request do
           },
           required: ['id', 'material_id', 'doi', 'visibility']
 
-        let(:uuid) { 
+        let(:uuid) {
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
             visibility: 0
-          ).id 
+          ).id
         }
         run_test!
       end
@@ -143,11 +139,10 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     put 'Atualiza artigo' do
-      tags ['Articles', 'Users']
+      tags ['Articles', 'Loged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar artigos'
       security [Bearer: []]
-      
       parameter name: :Authorization, in: :header, type: :string
       parameter name: :article, in: :body, schema: {
         type: :object,
@@ -171,12 +166,12 @@ RSpec.describe 'API V1 Articles', type: :request do
           required: ['id', 'material_id', 'doi', 'visibility']
 
         let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
-        let(:uuid) { 
+        let(:uuid) {
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
             visibility: 0
-          ).id 
+          ).id
         }
         let(:article) { { doi: '10.1007/s40593-021-00269-x', visibility: 1 } }
         run_test!
@@ -184,11 +179,11 @@ RSpec.describe 'API V1 Articles', type: :request do
 
       response '403', 'acesso negado para não-admin' do
         let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
-        let(:uuid) { 
+        let(:uuid) {
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w'
-          ).id 
+          ).id
         }
         let(:article) { { doi: '10.1007/s40593-021-00269-x' } }
         run_test!
@@ -196,32 +191,30 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     delete 'Deleta artigo' do
-      tags ['Articles', 'Users']
-      
+      tags ['Articles', 'Loged']
       description 'Require: role admin - Apenas administradores podem deletar artigos'
       security [Bearer: []]
-      
       parameter name: :Authorization, in: :header, type: :string
 
       response '204', 'artigo deletado' do
         let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
-        let(:uuid) { 
+        let(:uuid) {
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
             visibility: 0
-          ).id 
+          ).id
         }
         run_test!
       end
 
       response '403', 'acesso negado para não-admin' do
         let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
-        let(:uuid) { 
+        let(:uuid) {
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w'
-          ).id 
+          ).id
         }
         run_test!
       end
