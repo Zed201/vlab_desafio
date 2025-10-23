@@ -1,3 +1,4 @@
+# app/controllers/application_controller.rb
 class ApplicationController < ActionController::API
   include Pundit::Authorization
   before_action :authenticate_request
@@ -13,7 +14,6 @@ class ApplicationController < ActionController::API
   def authenticate_request
     header = request.headers['Authorization']
     
-    # Verifica se o header existe e tem o formato correto
     if header.present?
       token = header.split(' ').last
       
@@ -21,20 +21,33 @@ class ApplicationController < ActionController::API
         decoded = JsonWebToken.decode(token)
         @current_user = User.find(decoded[:user_id])
       rescue ActiveRecord::RecordNotFound => e
-        render json: { error: 'Usuário não encontrado' }, status: :unauthorized
-        return
+        # Continua sem usuário (acesso público)
+        @current_user = nil
       rescue JWT::DecodeError => e
-        render json: { error: 'Token inválido' }, status: :unauthorized
-        return
-      rescue JWT::ExpiredSignature => e
-        render json: { error: 'Token expirado' }, status: :unauthorized
-        return
+        @current_user = nil
       end
     else
-      render json: { error: 'Header de autorização não encontrado' }, status: :unauthorized
-      return
+      @current_user = nil
     end
   end
 
-  attr_reader :current_user
+  def current_user
+    @current_user
+  end
+
+  def user_signed_in?
+    current_user.present?
+  end
+
+  def authenticate_user!
+    return if user_signed_in?
+    
+    render json: { error: 'Autenticação necessária' }, status: :unauthorized
+  end
+
+  def authorize_admin!
+    return if current_user&.admin?
+    
+    render json: { error: 'Acesso restrito a administradores' }, status: :forbidden
+  end
 end

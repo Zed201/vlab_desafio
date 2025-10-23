@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_23_022723) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pgcrypto"
@@ -20,6 +20,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
     t.string "doi", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0, null: false
     t.index ["doi"], name: "index_articles_on_doi", unique: true
     t.index ["material_id"], name: "index_articles_on_material_id"
   end
@@ -31,6 +32,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
     t.string "city"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0, null: false
   end
 
   create_table "books", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -39,6 +41,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
     t.integer "page_count", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0, null: false
     t.index ["isbn"], name: "index_books_on_isbn", unique: true
     t.index ["material_id"], name: "index_books_on_material_id"
   end
@@ -51,6 +54,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
     t.uuid "user_creator_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0, null: false
     t.index ["author_id"], name: "index_materials_on_author_id"
     t.index ["user_creator_id"], name: "index_materials_on_user_creator_id"
   end
@@ -69,6 +73,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_22_182531) do
     t.integer "duration_min", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "visibility", default: 0, null: false
     t.index ["material_id"], name: "index_videos_on_material_id"
   end
 
