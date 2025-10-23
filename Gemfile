@@ -49,10 +49,12 @@ end
 gem 'dotenv-rails', groups: [:development, :test]
 
 
-gem "rswag", "~> 2.16"
-gem 'rswag-api'
-gem 'rswag-ui'
-gem 'rswag-specs'
+group :development, :test do
+  gem 'rswag-api'
+  gem 'rswag-ui'
+  gem 'rswag-specs'
+end
+
 
 gem 'bcrypt', '~> 3.1.18'
 gem "pundit"

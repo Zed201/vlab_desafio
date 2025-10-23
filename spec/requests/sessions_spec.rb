@@ -1,27 +1,68 @@
-require 'rails_helper'
+# spec/requests/api/v1/sessions_spec.rb (versão simplificada)
+require 'swagger_helper'
 
-RSpec.describe 'Sessions', type: :request do
-  describe 'POST /login' do
-    let!(:usuario) { Usuario.create(email: 'test@example.com', password: 'password') }
+RSpec.describe 'API V1 Sessions', type: :request do
+  path '/login' do
+    post 'Realiza login' do
+      tags 'Authentication'
+      consumes 'application/json'
+      produces 'application/json'
+      description 'Autentica um usuário e retorna um token JWT'
 
-    context 'with valid credentials' do
-      it 'returns a token' do
-        post '/login', params: { email: 'test@example.com', password: 'password' }
-        expect(response).to have_http_status(:ok)
-        expect(json['token']).to be_present
+      parameter name: :credentials, in: :body, schema: {
+        type: :object,
+        properties: {
+          email: { type: :string, format: :email },
+          password: { type: :string, format: :password }
+        },
+        required: ['email', 'password']
+      }
+
+      response '200', 'Login realizado com sucesso' do
+        schema type: :object,
+          properties: {
+            token: { type: :string }
+          }
+
+        let(:credentials) { 
+          { 
+            email: 'test@example.com', 
+            password: 'password' 
+          } 
+        }
+
+        before do
+          User.create!(
+            email: 'test@example.com',
+            password: 'password'
+          )
+        end
+
+        run_test!
       end
-    end
 
-    context 'with invalid credentials' do
-      it 'returns an error' do
-        post '/login', params: { email: 'test@example.com', password: 'wrong_password' }
-        expect(response).to have_http_status(:unauthorized)
-        expect(json['error']).to be_present
+      response '401', 'Credenciais inválidas' do
+        schema type: :object,
+          properties: {
+            error: { type: :string }
+          }
+
+        let(:credentials) { 
+          { 
+            email: 'test@example.com', 
+            password: 'wrong_password' 
+          } 
+        }
+
+        before do
+          User.create!(
+            email: 'test@example.com',
+            password: 'password'
+          )
+        end
+
+        run_test!
       end
     end
   end
-end
-
-def json
-  JSON.parse(response.body)
 end

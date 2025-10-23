@@ -21,6 +21,26 @@ RSpec.configure do |config|
         title: 'API V1',
         version: 'v1'
       },
+      tags: [
+        {
+          name: 'Public',
+          description: 'Endpoints públicos - Não requerem autenticação'
+        },
+        {
+          name: 'Users',
+          description: 'Gerenciamento por usuários - Permissões variadas'
+        },
+        {
+          name: 'Admin', 
+          description: 'Endpoints administrativos - Requer role admin'
+        },
+        {
+          name: 'Authentication',
+          description: 'Endpoints de autenticação e gerenciamento de sessão'
+        },
+      ],
+      basePath: '/api/v1',
+      produces: ['application/json'],
       paths: {},
       servers: [
         {
@@ -40,4 +60,7 @@ RSpec.configure do |config|
   # the key, this may want to be changed to avoid putting yaml in json files.
   # Defaults to json. Accepts ':json' and ':yaml'.
   config.openapi_format = :yaml
+  
+  
 end
+# No swagger_helper.rb adicione:

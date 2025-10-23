@@ -1,39 +1,269 @@
-require 'rails_helper'
+# spec/requests/api/v1/videos_spec.rb
+require 'swagger_helper'
 
-RSpec.describe "Videos", type: :request do
-  describe "GET /index" do
-    it "returns http success" do
-      get "/videos/index"
-      expect(response).to have_http_status(:success)
+RSpec.describe 'API V1 Videos', type: :request do
+  path '/videos' do
+    get 'Lista vídeos' do
+      tags 'Videos'
+      produces 'application/json'
+      description 'Endpoint público - Não requer autenticação'
+      parameter name: :page, in: :query, type: :integer, required: false
+      parameter name: :per_page, in: :query, type: :integer, required: false
+
+      response '200', 'vídeos encontrados' do
+        schema type: :object,
+          properties: {
+            pagination: {
+              type: :object,
+              properties: {
+                current_page: { type: :integer },
+                total_pages: { type: :integer },
+                total_count: { type: :integer },
+                per_page: { type: :integer }
+              },
+              required: ['current_page', 'total_pages', 'total_count', 'per_page']
+            },
+            articles: {
+              type: :array,
+              items: {
+                type: :object,
+                properties: {
+                  id: { type: :string, format: 'uuid' },
+                  material_id: { type: :string, format: 'uuid' },
+                  duration_min: { type: :integer },
+                  created_at: { type: :string, format: 'date-time' },
+                  updated_at: { type: :string, format: 'date-time' },
+                  material: {
+                    type: :object,
+                    properties: {
+                      id: { type: :string, format: 'uuid' },
+                      title: { type: :string },
+                      description: { type: :string, nullable: true },
+                      status: { type: :string },
+                      author: {
+                        type: :object,
+                        properties: {
+                          id: { type: :string, format: 'uuid' },
+                          name: { type: :string },
+                          author_type: { type: :string }
+                        },
+                        nullable: true
+                      }
+                    }
+                  }
+                },
+                required: ['id', 'material_id', 'duration_min']
+              }
+            }
+          },
+          required: ['pagination', 'articles']
+
+        run_test!
+      end
+    end
+
+    post 'Cria vídeo' do
+      tags 'Videos'
+      consumes 'application/json'
+      description 'Require: role admin - Apenas administradores podem criar vídeos'
+      security [Bearer: []]
+      
+      parameter name: :Authorization, in: :header, type: :string
+      parameter name: :video, in: :body, schema: {
+        type: :object,
+        properties: {
+          material_id: { type: :string, format: 'uuid' },
+          duration_min: { type: :integer }
+        },
+        required: ['material_id', 'duration_min']
+      }
+
+      response '201', 'vídeo criado' do
+        schema type: :object,
+          properties: {
+            id: { type: :string, format: 'uuid' },
+            material_id: { type: :string, format: 'uuid' },
+            duration_min: { type: :integer },
+            created_at: { type: :string, format: 'date-time' },
+            updated_at: { type: :string, format: 'date-time' }
+          },
+          required: ['id', 'material_id', 'duration_min']
+
+        let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
+        let(:video) { 
+          { 
+            material_id: material.id,
+            duration_min: 120
+          } 
+        }
+        run_test!
+      end
+
+      response '422', 'dados inválidos' do
+        let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
+        let(:video) { { duration_min: -10 } }
+        run_test!
+      end
+
+      response '403', 'acesso negado para não-admin' do
+        let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
+        let(:video) { 
+          { 
+            material_id: material.id,
+            duration_min: 120
+          } 
+        }
+        run_test!
+      end
     end
   end
 
-  describe "GET /show" do
-    it "returns http success" do
-      get "/videos/show"
-      expect(response).to have_http_status(:success)
+  path '/videos/{uuid}' do
+    parameter name: :uuid, in: :path, type: :string, format: :uuid
+
+    get 'Mostra vídeo' do
+      tags 'Videos'
+      produces 'application/json'
+      description 'Endpoint público - Não requer autenticação'
+
+      response '200', 'vídeo encontrado' do
+        schema type: :object,
+          properties: {
+            id: { type: :string, format: 'uuid' },
+            material_id: { type: :string, format: 'uuid' },
+            duration_min: { type: :integer },
+            created_at: { type: :string, format: 'date-time' },
+            updated_at: { type: :string, format: 'date-time' },
+            material: {
+              type: :object,
+              properties: {
+                id: { type: :string, format: 'uuid' },
+                title: { type: :string },
+                description: { type: :string, nullable: true },
+                status: { type: :string },
+                author: {
+                  type: :object,
+                  properties: {
+                    id: { type: :string, format: 'uuid' },
+                    name: { type: :string },
+                    author_type: { type: :string }
+                  },
+                  nullable: true
+                }
+              }
+            }
+          },
+          required: ['id', 'material_id', 'duration_min']
+
+        let(:uuid) { 
+          Video.create(
+            material_id: material.id,
+            duration_min: 90
+          ).id 
+        }
+        run_test!
+      end
+
+      response '404', 'vídeo não encontrado' do
+        let(:uuid) { 'invalid-uuid' }
+        run_test!
+      end
+    end
+
+    put 'Atualiza vídeo' do
+      tags 'Videos'
+      consumes 'application/json'
+      description 'Require: role admin - Apenas administradores podem atualizar vídeos'
+      security [Bearer: []]
+      
+      parameter name: :Authorization, in: :header, type: :string
+      parameter name: :video, in: :body, schema: {
+        type: :object,
+        properties: {
+          material_id: { type: :string, format: 'uuid' },
+          duration_min: { type: :integer }
+        }
+      }
+
+      response '200', 'vídeo atualizado' do
+        schema type: :object,
+          properties: {
+            id: { type: :string, format: 'uuid' },
+            material_id: { type: :string, format: 'uuid' },
+            duration_min: { type: :integer },
+            created_at: { type: :string, format: 'date-time' },
+            updated_at: { type: :string, format: 'date-time' }
+          },
+          required: ['id', 'material_id', 'duration_min']
+
+        let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
+        let(:uuid) { 
+          Video.create(
+            material_id: material.id,
+            duration_min: 90
+          ).id 
+        }
+        let(:video) { { duration_min: 150 } }
+        run_test!
+      end
+
+      response '403', 'acesso negado para não-admin' do
+        let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
+        let(:uuid) { 
+          Video.create(
+            material_id: material.id,
+            duration_min: 90
+          ).id 
+        }
+        let(:video) { { duration_min: 120 } }
+        run_test!
+      end
+    end
+
+    delete 'Deleta vídeo' do
+      tags 'Videos'
+      description 'Require: role admin - Apenas administradores podem deletar vídeos'
+      security [Bearer: []]
+      
+      parameter name: :Authorization, in: :header, type: :string
+
+      response '204', 'vídeo deletado' do
+        let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
+        let(:uuid) { 
+          Video.create(
+            material_id: material.id,
+            duration_min: 90
+          ).id 
+        }
+        run_test!
+      end
+
+      response '403', 'acesso negado para não-admin' do
+        let(:Authorization) { "Bearer #{authenticated_header(regular_user)}" }
+        let(:uuid) { 
+          Video.create(
+            material_id: material.id,
+            duration_min: 90
+          ).id 
+        }
+        run_test!
+      end
+
+      response '404', 'vídeo não encontrado' do
+        let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
+        let(:uuid) { 'invalid-uuid' }
+        run_test!
+      end
     end
   end
 
-  describe "GET /create" do
-    it "returns http success" do
-      get "/videos/create"
-      expect(response).to have_http_status(:success)
-    end
-  end
+  private
 
-  describe "GET /update" do
-    it "returns http success" do
-      get "/videos/update"
-      expect(response).to have_http_status(:success)
-    end
+  def material
+    @material ||= Material.create(
+      title: 'Material para Vídeo',
+      status: 'published',
+      user_creator: admin_user
+    )
   end
-
-  describe "GET /destroy" do
-    it "returns http success" do
-      get "/videos/destroy"
-      expect(response).to have_http_status(:success)
-    end
-  end
-
 end
