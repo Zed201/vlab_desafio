@@ -1,3 +1,15 @@
+## 0.2.0 (2025-10-22)
+
+### Feat
+
+- **polices**: Add polices to data
+- **pagination**: Add pagination for api get
+
+### Fix
+
+- **permission**: Rewrite session code to see visibility
+- **uuid**: Switch incremental id to uuid[
+
 ## 0.1.0 (2025-10-22)
 
 ### Feat
