@@ -67,3 +67,4 @@ group :development, :test do
   gem 'rspec-rails', '~> 6.0'
 end
 
+gem 'httparty'

@@ -1,4 +1,6 @@
 # app/controllers/books_controller.rb
+require 'httparty'
+require 'json'
 class BooksController < ApplicationController
   before_action :set_book, only: [:show, :update, :destroy]
 
@@ -33,38 +35,95 @@ class BooksController < ApplicationController
   end
 
   # POST /books
+  def create_from_isbn
+      isbn = params[:isbn]
+  
+      # 1. Requisição para a Open Library
+      response = HTTParty.get("https://openlibrary.org/api/books?bibkeys=ISBN:#{isbn}&format=json&jscmd=data")
+      data = response.parsed_response
+  
+      book_data = data["ISBN:#{isbn}"]
+      isbn_13 = book_data.dig("identifiers", "isbn_13")&.first
+      unless book_data
+        render json: { error: "Book not found on Open Library" }, status: :not_found
+        return
+      end
+  
+      # 2. Preparar campos do Material
+      title = [book_data["title"], book_data["subtitle"]].compact.join(" - ")
+      description = book_data["excerpts"]&.first&.dig("text") || ""
+  
+      # 3. Criar ou buscar Author
+      author_name = book_data["authors"]&.first&.dig("name") || "Unknown"
+      author = Author.find_or_initialize_by(name: author_name)
+      if author.new_record?
+        author.author_type = :person
+        author.birth_date = Date.new(1,1,1) # nao preencho a data
+        author.save!
+      end
+  
+      # 4. Definir usuário criador (substituir conforme seu contexto)
+      user_creator = current_user
+  
+      # 5. Criar o Material
+      material = Material.new(
+        title: title,
+        description: description,
+        status: "publicado",
+        author: author,
+        user_creator: user_creator
+      )
+  
+      if material.save
+        # 6. Criar o Book associado
+        book = Book.create!(
+          material: material,
+          isbn: isbn_13,
+          page_count: book_data["number_of_pages"] || 0
+        )
+  
+        # 7. Renderizar tudo junto
+        render json: material.as_json(
+          include: {
+            author: {},
+            book: {}
+          }
+        ), status: :created
+      else
+        render json: { errors: material.errors.full_messages }, status: :unprocessable_entity
+      end
+    end
+  # 
   def create
-    @book = Book.new(book_params)
-
-    if @book.save
-      render json: @book, status: :created, location: @book
-    else
-      render json: @book.errors, status: :unprocessable_entity
-    end
+    create_from_isbn
   end
 
-  # PATCH/PUT /books/1
   def update
-    if @book.update(book_params)
-      render json: @book
-    else
-      render json: @book.errors, status: :unprocessable_entity
-    end
-  end
-
-  # DELETE /books/1
-  def destroy
-    @book.destroy
-    head :no_content
-  end
-
-  private
-
-  def set_book
-    @book = Book.find(params[:id])
-  end
-
-  def book_params
-    params.require(:book).permit(:material_id, :isbn, :page_count)
-  end
+     # se quiser atualizar algum campo futuro, use book_params
+     render json: @book
+   end
+ 
+   # GET /books/:isbn
+   def show
+     render json: @book
+   end
+ 
+   # DELETE /books/:isbn
+   def destroy
+     @book.destroy
+     head :no_content
+   end
+ 
+   private
+ 
+   # Buscar pelo ISBN
+   def set_book
+     @book = Book.find_by(isbn: params[:isbn])
+     render json: { error: "Book not found" }, status: :not_found unless @book
+   end
+ 
+   # Strong params só para isbn
+   def book_params
+     params.permit(:isbn)
+   end
 end

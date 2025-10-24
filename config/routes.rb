@@ -14,7 +14,7 @@ Rails.application.routes.draw do
    resources :users
    resources :authors
    resources :materials
-   resources :books
+   resources :books, param: :isbn
    resources :articles
    resources :videos
 end
