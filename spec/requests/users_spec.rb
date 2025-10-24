@@ -4,7 +4,7 @@ require 'swagger_helper'
 RSpec.describe 'API V1 Users', type: :request do
   path '/users' do
     get 'Lista usuários' do
-      tags ['Admin', 'Users']
+      tags ['Users', 'Admin']
       produces 'application/json'
       description 'Require: role admin - Apenas administradores podem listar todos usuários'
       security [Bearer: []]
@@ -73,7 +73,7 @@ RSpec.describe 'API V1 Users', type: :request do
     parameter name: :uuid, in: :path, type: :string, format: :uuid
 
     get 'Mostra usuário' do
-      tags ['Users', 'Loged']
+      tags ['Users', 'Logged']
       produces 'application/json'
       description 'Require: usuário ser dono do recurso OU ter role admin'
       security [Bearer: []]

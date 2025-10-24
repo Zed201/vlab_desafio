@@ -31,11 +31,10 @@ RSpec.describe 'API V1 Books', type: :request do
                   material_id: { type: :string, format: 'uuid' },
                   isbn: { type: :string },
                   page_count: { type: :integer },
-                  visibility: { type: :integer },
                   created_at: { type: :string, format: 'date-time' },
                   updated_at: { type: :string, format: 'date-time' }
                 },
-                required: ['id', 'material_id', 'isbn', 'page_count', 'visibility']
+                required: ['id', 'material_id', 'isbn', 'page_count']
               }
             }
           },
@@ -46,18 +45,16 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     post 'Cria livro' do
-      tags ['Books', 'Loged']
+      tags ['Books', 'Logged']
       security [Bearer: []]
       consumes 'application/json'
       parameter name: :book, in: :body, schema: {
         type: :object,
         properties: {
-          material_id: { type: :string, format: 'uuid' },
-          isbn: { type: :string },
-          page_count: { type: :integer },
-          visibility: { type: :integer }
+          isbn: { type: :string,
+                  pattern: '/\A\d{13}\z/', # 👈 Swagger usa regex estilo JSON, sem delimitadores
+                  example: '' },
         },
-        required: ['material_id', 'isbn', 'page_count']
       }
 
       response '201', 'livro criado' do
@@ -67,18 +64,16 @@ RSpec.describe 'API V1 Books', type: :request do
             material_id: { type: :string, format: 'uuid' },
             isbn: { type: :string },
             page_count: { type: :integer },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
-          required: ['id', 'material_id', 'isbn', 'page_count', 'visibility']
+          required: ['id', 'material_id', 'isbn', 'page_count']
 
         let(:book) { 
           { 
             material_id: 'b7266849-2f7e-46f2-b743-80169dae0d2a', 
             isbn: '9786556661067', 
-            page_count: 192,
-            visibility: 0
+            page_count: 192
           } 
         }
         run_test!
@@ -105,18 +100,16 @@ RSpec.describe 'API V1 Books', type: :request do
             material_id: { type: :string, format: 'uuid' },
             isbn: { type: :string },
             page_count: { type: :integer },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
-          required: ['id', 'material_id', 'isbn', 'page_count', 'visibility']
+          required: ['id', 'material_id', 'isbn', 'page_count']
 
         let(:uuid) { 
           Book.create(
             material_id: 'b7266849-2f7e-46f2-b743-80169dae0d2a',
             isbn: '9786556661067',
-            page_count: 192,
-            visibility: 0
+            page_count: 192
           ).id 
         }
         run_test!
@@ -129,15 +122,14 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     put 'Atualiza livro' do
-      tags ['Books', 'Loged']
+      tags ['Books', 'Logged']
       security [Bearer: []]
       consumes 'application/json'
       parameter name: :book, in: :body, schema: {
         type: :object,
         properties: {
           isbn: { type: :string },
-          page_count: { type: :integer },
-          visibility: { type: :integer }
+          page_count: { type: :integer }
         }
       }
 
@@ -148,7 +140,6 @@ RSpec.describe 'API V1 Books', type: :request do
             material_id: { type: :string, format: 'uuid' },
             isbn: { type: :string },
             page_count: { type: :integer },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -158,8 +149,7 @@ RSpec.describe 'API V1 Books', type: :request do
           Book.create(
             material_id: 'b7266849-2f7e-46f2-b743-80169dae0d2a',
             isbn: '9786556661067',
-            page_count: 192,
-            visibility: 0
+            page_count: 192
           ).id 
         }
         let(:book) { { page_count: 200, visibility: 1 } }
@@ -172,7 +162,6 @@ RSpec.describe 'API V1 Books', type: :request do
             material_id: 'b7266849-2f7e-46f2-b743-80169dae0d2a',
             isbn: '9786556661067',
             page_count: 192,
-            visibility: 0
           ).id 
         }
         let(:book) { { page_count: -1 } }
@@ -181,7 +170,7 @@ RSpec.describe 'API V1 Books', type: :request do
     end
 
     delete 'Deleta livro' do
-      tags ['Books', 'Loged']
+      tags ['Books', 'Logged']
       security [Bearer: []]
       response '204', 'livro deletado' do
         let(:uuid) { 
@@ -189,7 +178,6 @@ RSpec.describe 'API V1 Books', type: :request do
             material_id: 'b7266849-2f7e-46f2-b743-80169dae0d2a',
             isbn: '9786556661067',
             page_count: 192,
-            visibility: 0
           ).id 
         }
         run_test!

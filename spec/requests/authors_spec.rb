@@ -34,11 +34,10 @@ RSpec.describe 'API V1 Authors', type: :request do
                   name: { type: :string },
                   birth_date: { type: :string, format: 'date', nullable: true },
                   city: { type: :string, nullable: true },
-                  visibility: { type: :integer },
                   created_at: { type: :string, format: 'date-time' },
                   updated_at: { type: :string, format: 'date-time' }
                 },
-                required: ['id', 'author_type', 'name', 'visibility']
+                required: ['id', 'author_type', 'name']
               }
             }
           },
@@ -49,7 +48,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     post 'Cria autor' do
-      tags ['Authors', 'Loged']
+      tags ['Authors', 'Logged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem criar autores'
       security [Bearer: []]
@@ -61,8 +60,7 @@ RSpec.describe 'API V1 Authors', type: :request do
           author_type: { type: :string, enum: ['person', 'institution'] },
           name: { type: :string },
           birth_date: { type: :string, format: 'date' },
-          city: { type: :string },
-          visibility: { type: :integer }
+          city: { type: :string }
         },
         required: ['author_type', 'name']
       }
@@ -75,11 +73,10 @@ RSpec.describe 'API V1 Authors', type: :request do
             name: { type: :string },
             birth_date: { type: :string, format: 'date', nullable: true },
             city: { type: :string, nullable: true },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
-          required: ['id', 'author_type', 'name', 'visibility']
+          required: ['id', 'author_type', 'name']
 
         let(:Authorization) { "Bearer #{authenticated_header(admin_user)}" }
         let(:author) { 
@@ -87,7 +84,6 @@ RSpec.describe 'API V1 Authors', type: :request do
             author_type: 'institution',
             name: 'MIT Press',
             city: 'Cambridge',
-            visibility: 0
           } 
         }
         run_test!
@@ -128,7 +124,6 @@ RSpec.describe 'API V1 Authors', type: :request do
             name: { type: :string },
             birth_date: { type: :string, format: 'date', nullable: true },
             city: { type: :string, nullable: true },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -138,8 +133,7 @@ RSpec.describe 'API V1 Authors', type: :request do
           Author.create(
             author_type: 'institution',
             name: 'MIT Press',
-            city: 'Cambridge',
-            visibility: 0
+            city: 'Cambridge'
           ).id 
         }
         run_test!
@@ -152,7 +146,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     put 'Atualiza autor' do
-      tags ['Authors', 'Loged']
+      tags ['Authors', 'Logged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar autores'
       security [Bearer: []]
@@ -165,7 +159,6 @@ RSpec.describe 'API V1 Authors', type: :request do
           name: { type: :string },
           birth_date: { type: :string, format: 'date' },
           city: { type: :string },
-          visibility: { type: :integer }
         }
       }
 
@@ -177,7 +170,6 @@ RSpec.describe 'API V1 Authors', type: :request do
             name: { type: :string },
             birth_date: { type: :string, format: 'date', nullable: true },
             city: { type: :string, nullable: true },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -189,7 +181,6 @@ RSpec.describe 'API V1 Authors', type: :request do
             author_type: 'institution',
             name: 'MIT Press',
             city: 'Cambridge',
-            visibility: 0
           ).id 
         }
         let(:author) { { name: 'MIT Press Updated', city: 'Boston' } }
@@ -210,7 +201,7 @@ RSpec.describe 'API V1 Authors', type: :request do
     end
 
     delete 'Deleta autor' do
-      tags ['Authors', 'Loged']
+      tags ['Authors', 'Logged']
       description 'Require: role admin - Apenas administradores podem deletar autores'
       security [Bearer: []]
       
@@ -222,8 +213,7 @@ RSpec.describe 'API V1 Authors', type: :request do
           Author.create(
             author_type: 'institution',
             name: 'MIT Press',
-            city: 'Cambridge',
-            visibility: 0
+            city: 'Cambridge'
           ).id 
         }
         run_test!

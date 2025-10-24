@@ -48,7 +48,7 @@ RSpec.describe 'API V1 Materials', type: :request do
     end
 
     post 'Cria material' do
-      tags ['Materials', 'Loged']
+      tags ['Materials', 'Logged']
       consumes 'application/json'
       description 'Require: autenticação - Usuário logado pode criar materiais'
       security [Bearer: []]
@@ -59,7 +59,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         properties: {
           title: { type: :string },
           description: { type: :string },
-          status: { type: :string },
+          status: { type: :string, enum: ['rascunho', 'publicado', 'arquivado'] },
           author_id: { type: :string, format: 'uuid' },
           },
         },
@@ -130,7 +130,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material Teste',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: regular_user
           ).id
         }
@@ -144,7 +144,7 @@ RSpec.describe 'API V1 Materials', type: :request do
     end
 
     put 'Atualiza material' do
-      tags ['Materials', 'Loged']
+      tags ['Materials', 'Logged']
       consumes 'application/json'
       description 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security [Bearer: []]
@@ -165,7 +165,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material Original',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: owner_user
           ).id
         }
@@ -178,7 +178,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material Admin',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: regular_user
           ).id
         }
@@ -191,7 +191,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material de Outro',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: other_user
           ).id
         }
@@ -201,7 +201,7 @@ RSpec.describe 'API V1 Materials', type: :request do
     end
 
     delete 'Deleta material' do
-      tags ['Materials', 'Loged']
+      tags ['Materials', 'Logged']
       description 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security [Bearer: []]
 
@@ -212,7 +212,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material para Deletar',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: owner_user
           ).id
         }
@@ -224,7 +224,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material Admin Delete',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: regular_user
           ).id
         }
@@ -236,7 +236,7 @@ RSpec.describe 'API V1 Materials', type: :request do
         let(:uuid) {
           Material.create(
             title: 'Material Protegido',
-            status: 'draft',
+            status: 'rascunho',
             user_creator: other_user
           ).id
         }

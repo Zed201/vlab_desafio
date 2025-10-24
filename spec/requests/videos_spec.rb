@@ -23,7 +23,7 @@ RSpec.describe 'API V1 Videos', type: :request do
               },
               required: ['current_page', 'total_pages', 'total_count', 'per_page']
             },
-            articles: {
+            videos: {
               type: :array,
               items: {
                 type: :object,
@@ -32,25 +32,7 @@ RSpec.describe 'API V1 Videos', type: :request do
                   material_id: { type: :string, format: 'uuid' },
                   duration_min: { type: :integer },
                   created_at: { type: :string, format: 'date-time' },
-                  updated_at: { type: :string, format: 'date-time' },
-                  material: {
-                    type: :object,
-                    properties: {
-                      id: { type: :string, format: 'uuid' },
-                      title: { type: :string },
-                      description: { type: :string, nullable: true },
-                      status: { type: :string },
-                      author: {
-                        type: :object,
-                        properties: {
-                          id: { type: :string, format: 'uuid' },
-                          name: { type: :string },
-                          author_type: { type: :string }
-                        },
-                        nullable: true
-                      }
-                    }
-                  }
+                  updated_at: { type: :string, format: 'date-time' }
                 },
                 required: ['id', 'material_id', 'duration_min']
               }
@@ -63,7 +45,7 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     post 'Cria vídeo' do
-      tags ['Videos', 'Loged']
+      tags ['Videos', 'Logged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem criar vídeos'
       security [Bearer: []]
@@ -134,24 +116,6 @@ RSpec.describe 'API V1 Videos', type: :request do
             duration_min: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' },
-            material: {
-              type: :object,
-              properties: {
-                id: { type: :string, format: 'uuid' },
-                title: { type: :string },
-                description: { type: :string, nullable: true },
-                status: { type: :string },
-                author: {
-                  type: :object,
-                  properties: {
-                    id: { type: :string, format: 'uuid' },
-                    name: { type: :string },
-                    author_type: { type: :string }
-                  },
-                  nullable: true
-                }
-              }
-            }
           },
           required: ['id', 'material_id', 'duration_min']
 
@@ -171,11 +135,10 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     put 'Atualiza vídeo' do
-      tags ['Videos', 'Loged']
+      tags ['Videos', 'Logged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar vídeos'
       security [Bearer: []]
-      
       parameter name: :Authorization, in: :header, type: :string
       parameter name: :video, in: :body, schema: {
         type: :object,
@@ -221,10 +184,9 @@ RSpec.describe 'API V1 Videos', type: :request do
     end
 
     delete 'Deleta vídeo' do
-      tags ['Videos', 'Loged']
+      tags ['Videos', 'Logged']
       description 'Require: role admin - Apenas administradores podem deletar vídeos'
       security [Bearer: []]
-      
       parameter name: :Authorization, in: :header, type: :string
 
       response '204', 'vídeo deletado' do

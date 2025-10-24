@@ -31,11 +31,10 @@ RSpec.describe 'API V1 Articles', type: :request do
                   id: { type: :string, format: 'uuid' },
                   material_id: { type: :string, format: 'uuid' },
                   doi: { type: :string },
-                  visibility: { type: :integer },
                   created_at: { type: :string, format: 'date-time' },
                   updated_at: { type: :string, format: 'date-time' }
                 },
-                required: ['id', 'material_id', 'doi', 'visibility']
+                required: ['id', 'material_id', 'doi']
               }
             }
           },
@@ -46,7 +45,7 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     post 'Cria artigo' do
-      tags ['Articles', 'Loged']
+      tags ['Articles', 'Logged']
       consumes 'application/json'
       security [Bearer: []]
       parameter name: :Authorization, in: :header, type: :string
@@ -54,8 +53,9 @@ RSpec.describe 'API V1 Articles', type: :request do
         type: :object,
         properties: {
           material_id: { type: :string, format: 'uuid' },
-          doi: { type: :string },
-          visibility: { type: :integer }
+          doi: { type: :string,
+                  pattern: '^10\\..*/.*$', 
+                  example: '10.1000/xyz123' },
         },
         required: ['material_id', 'doi']
       }
@@ -66,7 +66,6 @@ RSpec.describe 'API V1 Articles', type: :request do
             id: { type: :string, format: 'uuid' },
             material_id: { type: :string, format: 'uuid' },
             doi: { type: :string },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -77,7 +76,6 @@ RSpec.describe 'API V1 Articles', type: :request do
           {
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
-            visibility: 0
           }
         }
         run_test!
@@ -116,7 +114,6 @@ RSpec.describe 'API V1 Articles', type: :request do
             id: { type: :string, format: 'uuid' },
             material_id: { type: :string, format: 'uuid' },
             doi: { type: :string },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -126,7 +123,6 @@ RSpec.describe 'API V1 Articles', type: :request do
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
-            visibility: 0
           ).id
         }
         run_test!
@@ -139,7 +135,7 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     put 'Atualiza artigo' do
-      tags ['Articles', 'Loged']
+      tags ['Articles', 'Logged']
       consumes 'application/json'
       description 'Require: role admin - Apenas administradores podem atualizar artigos'
       security [Bearer: []]
@@ -148,8 +144,7 @@ RSpec.describe 'API V1 Articles', type: :request do
         type: :object,
         properties: {
           material_id: { type: :string, format: 'uuid' },
-          doi: { type: :string },
-          visibility: { type: :integer }
+          doi: { type: :string }
         }
       }
 
@@ -159,7 +154,6 @@ RSpec.describe 'API V1 Articles', type: :request do
             id: { type: :string, format: 'uuid' },
             material_id: { type: :string, format: 'uuid' },
             doi: { type: :string },
-            visibility: { type: :integer },
             created_at: { type: :string, format: 'date-time' },
             updated_at: { type: :string, format: 'date-time' }
           },
@@ -170,7 +164,7 @@ RSpec.describe 'API V1 Articles', type: :request do
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
-            visibility: 0
+
           ).id
         }
         let(:article) { { doi: '10.1007/s40593-021-00269-x', visibility: 1 } }
@@ -191,7 +185,7 @@ RSpec.describe 'API V1 Articles', type: :request do
     end
 
     delete 'Deleta artigo' do
-      tags ['Articles', 'Loged']
+      tags ['Articles', 'Logged']
       description 'Require: role admin - Apenas administradores podem deletar artigos'
       security [Bearer: []]
       parameter name: :Authorization, in: :header, type: :string
@@ -202,7 +196,6 @@ RSpec.describe 'API V1 Articles', type: :request do
           Article.create(
             material_id: '23814acf-4121-4c53-8cd2-fbac352781b4',
             doi: '10.1007/s40593-021-00268-w',
-            visibility: 0
           ).id
         }
         run_test!

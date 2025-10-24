@@ -62,8 +62,6 @@ paths:
                           format: uuid
                         doi:
                           type: string
-                        visibility:
-                          type: integer
                         created_at:
                           type: string
                           format: date-time
@@ -74,7 +72,6 @@ paths:
                       - id
                       - material_id
                       - doi
-                      - visibility
                 required:
                 - pagination
                 - articles
@@ -82,7 +79,7 @@ paths:
       summary: Cria artigo
       tags:
       - - Articles
-        - Loged
+        - Logged
       security:
       - Bearer: []
       parameters:
@@ -106,8 +103,6 @@ paths:
                     format: uuid
                   doi:
                     type: string
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -134,8 +129,8 @@ paths:
                   format: uuid
                 doi:
                   type: string
-                visibility:
-                  type: integer
+                  pattern: "^10\\..*/.*$"
+                  example: 10.1000/xyz123
               required:
               - material_id
               - doi
@@ -169,8 +164,6 @@ paths:
                     format: uuid
                   doi:
                     type: string
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -188,7 +181,7 @@ paths:
       summary: Atualiza artigo
       tags:
       - - Articles
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem atualizar artigos'
       security:
       - Bearer: []
@@ -213,8 +206,6 @@ paths:
                     format: uuid
                   doi:
                     type: string
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -239,13 +230,11 @@ paths:
                   format: uuid
                 doi:
                   type: string
-                visibility:
-                  type: integer
     delete:
       summary: Deleta artigo
       tags:
       - - Articles
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem deletar artigos'
       security:
       - Bearer: []
@@ -334,8 +323,6 @@ paths:
                         city:
                           type: string
                           nullable: true
-                        visibility:
-                          type: integer
                         created_at:
                           type: string
                           format: date-time
@@ -346,7 +333,6 @@ paths:
                       - id
                       - author_type
                       - name
-                      - visibility
                 required:
                 - pagination
                 - authors
@@ -354,7 +340,7 @@ paths:
       summary: Cria autor
       tags:
       - - Authors
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem criar autores'
       security:
       - Bearer: []
@@ -388,8 +374,6 @@ paths:
                   city:
                     type: string
                     nullable: true
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -400,7 +384,6 @@ paths:
                 - id
                 - author_type
                 - name
-                - visibility
         '422':
           description: dados inválidos
         '403':
@@ -423,8 +406,6 @@ paths:
                   format: date
                 city:
                   type: string
-                visibility:
-                  type: integer
               required:
               - author_type
               - name
@@ -467,8 +448,6 @@ paths:
                   city:
                     type: string
                     nullable: true
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -486,7 +465,7 @@ paths:
       summary: Atualiza autor
       tags:
       - - Authors
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem atualizar autores'
       security:
       - Bearer: []
@@ -520,8 +499,6 @@ paths:
                   city:
                     type: string
                     nullable: true
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -553,13 +530,11 @@ paths:
                   format: date
                 city:
                   type: string
-                visibility:
-                  type: integer
     delete:
       summary: Deleta autor
       tags:
       - - Authors
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem deletar autores'
       security:
       - Bearer: []
@@ -631,8 +606,6 @@ paths:
                           type: string
                         page_count:
                           type: integer
-                        visibility:
-                          type: integer
                         created_at:
                           type: string
                           format: date-time
@@ -644,7 +617,6 @@ paths:
                       - material_id
                       - isbn
                       - page_count
-                      - visibility
                 required:
                 - pagination
                 - books
@@ -652,7 +624,7 @@ paths:
       summary: Cria livro
       tags:
       - - Books
-        - Loged
+        - Logged
       security:
       - Bearer: []
       parameters: []
@@ -674,8 +646,6 @@ paths:
                     type: string
                   page_count:
                     type: integer
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -687,7 +657,6 @@ paths:
                 - material_id
                 - isbn
                 - page_count
-                - visibility
         '422':
           description: dados inválidos
       requestBody:
@@ -696,19 +665,10 @@ paths:
             schema:
               type: object
               properties:
-                material_id:
-                  type: string
-                  format: uuid
                 isbn:
                   type: string
-                page_count:
-                  type: integer
-                visibility:
-                  type: integer
-              required:
-              - material_id
-              - isbn
-              - page_count
+                  pattern: "/\\A\\d{13}\\z/"
+                  example: ''
   "/books/{uuid}":
     parameters:
     - name: uuid
@@ -740,8 +700,6 @@ paths:
                     type: string
                   page_count:
                     type: integer
-                  visibility:
-                    type: integer
                   created_at:
                     type: string
                     format: date-time
@@ -753,14 +711,13 @@ paths:
                 - material_id
                 - isbn
                 - page_count
-                - visibility
         '404':
           description: livro não encontrado
     put:
       summary: Atualiza livro
       tags:
       - - Books
-        - Loged
+        - Logged
       security:
       - Bearer: []
       parameters: []
@@ -781,8 +738,6 @@ paths:
                   isbn:
                     type: string
                   page_count:
-                    type: integer
-                  visibility:
                     type: integer
                   created_at:
                     type: string
@@ -808,13 +763,11 @@ paths:
                   type: string
                 page_count:
                   type: integer
-                visibility:
-                  type: integer
     delete:
       summary: Deleta livro
       tags:
       - - Books
-        - Loged
+        - Logged
       security:
       - Bearer: []
       responses:
@@ -864,7 +817,7 @@ paths:
                     - total_pages
                     - total_count
                     - per_page
-                  articles:
+                  Materials:
                     type: array
                     items:
                       type: object
@@ -904,7 +857,7 @@ paths:
       summary: Cria material
       tags:
       - - Materials
-        - Loged
+        - Logged
       description: 'Require: autenticação - Usuário logado pode criar materiais'
       security:
       - Bearer: []
@@ -960,6 +913,10 @@ paths:
                   type: string
                 status:
                   type: string
+                  enum:
+                  - rascunho
+                  - publicado
+                  - arquivado
                 author_id:
                   type: string
                   format: uuid
@@ -1015,7 +972,7 @@ paths:
       summary: Atualiza material
       tags:
       - - Materials
-        - Loged
+        - Logged
       description: 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security:
       - Bearer: []
@@ -1048,7 +1005,7 @@ paths:
       summary: Deleta material
       tags:
       - - Materials
-        - Loged
+        - Logged
       description: 'Require: autenticação - Usuário deve ser dono do material OU admin'
       security:
       - Bearer: []
@@ -1108,8 +1065,8 @@ paths:
     get:
       summary: Lista usuários
       tags:
-      - - Admin
-        - Users
+      - - Users
+        - Admin
       description: 'Require: role admin - Apenas administradores podem listar todos
         usuários'
       security:
@@ -1192,7 +1149,7 @@ paths:
       summary: Mostra usuário
       tags:
       - - Users
-        - Loged
+        - Logged
       description: 'Require: usuário ser dono do recurso OU ter role admin'
       security:
       - Bearer: []
@@ -1260,7 +1217,7 @@ paths:
                     - total_pages
                     - total_count
                     - per_page
-                  articles:
+                  videos:
                     type: array
                     items:
                       type: object
@@ -1279,30 +1236,6 @@ paths:
                         updated_at:
                           type: string
                           format: date-time
-                        material:
-                          type: object
-                          properties:
-                            id:
-                              type: string
-                              format: uuid
-                            title:
-                              type: string
-                            description:
-                              type: string
-                              nullable: true
-                            status:
-                              type: string
-                            author:
-                              type: object
-                              properties:
-                                id:
-                                  type: string
-                                  format: uuid
-                                name:
-                                  type: string
-                                author_type:
-                                  type: string
-                              nullable: true
                       required:
                       - id
                       - material_id
@@ -1314,7 +1247,7 @@ paths:
       summary: Cria vídeo
       tags:
       - - Videos
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem criar vídeos'
       security:
       - Bearer: []
@@ -1403,30 +1336,6 @@ paths:
                   updated_at:
                     type: string
                     format: date-time
-                  material:
-                    type: object
-                    properties:
-                      id:
-                        type: string
-                        format: uuid
-                      title:
-                        type: string
-                      description:
-                        type: string
-                        nullable: true
-                      status:
-                        type: string
-                      author:
-                        type: object
-                        properties:
-                          id:
-                            type: string
-                            format: uuid
-                          name:
-                            type: string
-                          author_type:
-                            type: string
-                        nullable: true
                 required:
                 - id
                 - material_id
@@ -1437,7 +1346,7 @@ paths:
       summary: Atualiza vídeo
       tags:
       - - Videos
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem atualizar vídeos'
       security:
       - Bearer: []
@@ -1489,7 +1398,7 @@ paths:
       summary: Deleta vídeo
       tags:
       - - Videos
-        - Loged
+        - Logged
       description: 'Require: role admin - Apenas administradores podem deletar vídeos'
       security:
       - Bearer: []
