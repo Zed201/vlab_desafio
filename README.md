@@ -1,5 +1,12 @@
 # README
 
+## Setup
+- Colocar as variaveis de ambiente no `.env.example`
+- Para ligar o postgresql só usar o comando `docker compose up -d`
+- Rodar o comando de `rails db:reset` para setar o banco de dados e linkar
+- Colocar alguns dados de placeholder com `rails db:seed`
+- Ligar o servidor com `rails s`
+
 ## Features
 
 - [x] Autenticação com email e senha
