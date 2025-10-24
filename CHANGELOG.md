@@ -1,3 +1,19 @@
+## 0.3.0 (2025-10-23)
+
+### Feat
+
+- **isbn_13**: Add books by isbn_13 number, using open library api
+
+### Fix
+
+- **api**: Api fixes to api routes
+- **Spec**: Init Api-docs config
+- **env**: Add env.example
+
+### Refactor
+
+- **api-docs**: Refactor api-docs spec's
+
 ## 0.2.0 (2025-10-22)
 
 ### Feat
