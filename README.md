@@ -24,3 +24,6 @@
 
 - [x] Documentar a API(Rotas, autenticação e exemplos de uso)
 - [x] Ajeitar doc(principalmente permissões)
+
+#### Obs
+Adicionei o arquivo de json do insomnia que tava usando para testar apenas para referência, está com o nome de `Insomnia_2025-10-23.har` e adicionei o pdf com a especifiação
