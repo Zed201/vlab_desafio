@@ -1,24 +1,26 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Features
 
-Things you may want to cover:
+- [x] Autenticação com email e senha
+- [x] Definição de tipos de materiais
+- [x] Endpoint de busca com paginação
+- [x] Permissões de acesso e modificação
+- [x] Implementação de status de material
+- [x] Colocar uuid
+- [ ] Implementar endpoints com filtros
 
-* Ruby version
 
-* System dependencies
+## Tests
 
-* Configuration
+- [ ] Teste de validação de autenticação
+- [ ] Validação de dados
+- [x] Funcionalidades de buscas
+- [x] Consumo de api externa(OpenLibrary na criação de Books)
+- [x] testar a api de video, articles, books e authors
 
-* Database creation
 
-* Database initialization
+## Docs
 
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- [x] Documentar a API(Rotas, autenticação e exemplos de uso)
+- [x] Ajeitar doc(principalmente permissões)
